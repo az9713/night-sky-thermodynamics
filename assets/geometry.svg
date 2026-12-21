@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" role="img" aria-label="Wall blocks sky directions at a vertical pane">
+<defs><linearGradient id="geo" x2="0" y2="1"><stop stop-color="#10243a"/><stop offset="1" stop-color="#1b3446"/></linearGradient><marker id="geoArrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto-start-reverse"><path d="M0 0L7 3L0 6Z" fill="#cbdce8"/></marker></defs><rect width="760" height="420" rx="14" fill="url(#geo)"/><path d="M0 350H760V420H0Z" fill="#101a23"/>
+<path d="M570 240L100 35V240Z" fill="#75d5f0" opacity=".18"/><path d="M570 240L100 70V240Z" fill="#ffbc70" opacity=".30"/>
+<path d="M100 70V350H157V70Z" fill="#ba9469" stroke="#f3c695" stroke-width="2"/><path d="M570 158V321" stroke="#bcebdc" stroke-width="19" stroke-linecap="round"/>
+<path d="M570 240L157 70" stroke="#75d5f0" stroke-width="2" stroke-dasharray="7 5"/><path d="M157 240H570" stroke="#96b6cc" stroke-dasharray="4 5"/>
+<path d="M78 70V240" stroke="#cbdce8" stroke-width="2" marker-start="url(#geoArrow)" marker-end="url(#geoArrow)"/><path d="M157 320H570" stroke="#cbdce8" stroke-width="2" marker-start="url(#geoArrow)" marker-end="url(#geoArrow)"/>
+<g fill="#e4f1f8" font-family="system-ui" font-size="20"><text x="52" y="160">H</text><text x="363" y="311" text-anchor="middle">d</text><text x="129" y="55" text-anchor="middle">Wall</text><text x="600" y="195">Glass</text><text x="294" y="64" fill="#80d8f0">Open sky directions</text><text x="338" y="202" fill="#ffd5a8">Blocked directions</text><text x="380" y="395" text-anchor="middle" font-size="17">Nearby wall replaces part of the sky's projected solid angle</text></g>
+</svg>

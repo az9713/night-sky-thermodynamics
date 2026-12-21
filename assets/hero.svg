@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 530" role="img" aria-label="Sheltered versus sky-exposed pane">
+<defs><linearGradient id="heroSky" x2="0" y2="1"><stop stop-color="#0a1428"/><stop offset="1" stop-color="#2a4961"/></linearGradient><linearGradient id="heroWall" x2="1" y2="0"><stop stop-color="#51463e"/><stop offset="1" stop-color="#9f7b57"/></linearGradient><marker id="heroWarm" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0L8 3L0 6Z" fill="#ffbc70"/></marker><marker id="heroCold" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0L8 3L0 6Z" fill="#75d5f0"/></marker></defs>
+<rect width="720" height="530" rx="18" fill="url(#heroSky)"/>
+<g fill="#d6eaff" opacity=".8"><circle cx="52" cy="41" r="1.4"/><circle cx="240" cy="44" r="1.7"/><circle cx="335" cy="76" r="1.3"/><circle cx="404" cy="32" r="1.7"/><circle cx="590" cy="40" r="1.2"/><circle cx="677" cy="105" r="1.2"/><circle cx="463" cy="128" r="1.4"/></g>
+<g font-family="system-ui,sans-serif" fill="#e8f3fc"><text x="360" y="26" text-anchor="middle" font-size="14" letter-spacing="2">RADIATIVE ENVIRONMENT</text><text x="520" y="65" text-anchor="middle" font-size="22" font-weight="650">Cold sky</text><text x="520" y="88" text-anchor="middle" fill="#a5c9df" font-size="15">Low incoming longwave flux</text></g>
+<path d="M0 398L720 398V530H0Z" fill="#15202a"/><path d="M24 398H696" stroke="#6a8997" opacity=".4"/>
+<path d="M40 398V111H155V398Z" fill="url(#heroWall)" stroke="#bcaa8b" stroke-width="2"/>
+<g stroke="#3c352e" stroke-width="2" opacity=".4"><path d="M40 158H155M40 205H155M40 252H155M40 299H155M40 346H155"/><path d="M100 111V158M78 158V205M100 205V252M78 252V299M100 299V346M78 346V398"/></g>
+<text x="98" y="141" text-anchor="middle" fill="#fff0cf" font-family="system-ui" font-size="16" font-weight="650">Wall</text>
+<rect x="257" y="165" width="18" height="208" rx="7" fill="#8cdeab" stroke="#d6fae6" stroke-width="2"/><rect x="490" y="165" width="18" height="208" rx="7" fill="#75d5f0" stroke="#d9f6ff" stroke-width="2"/>
+<g stroke="#ffbc70" stroke-width="3" fill="none" marker-end="url(#heroWarm)"><path d="M162 193L249 193"/><path d="M162 247L249 247"/><path d="M162 301L249 301"/></g>
+<g stroke="#75d5f0" stroke-width="3" fill="none" marker-end="url(#heroCold)"><path d="M510 199Q558 145 605 104"/><path d="M510 248Q605 176 666 125"/><path d="M510 300Q622 244 694 188"/></g>
+<g fill="#c0f3ff" stroke="#52b9e1"><circle cx="510" cy="207" r="4"/><circle cx="512" cy="244" r="6"/><circle cx="510" cy="284" r="3.8"/><circle cx="512" cy="325" r="5"/><circle cx="510" cy="345" r="3.8"/></g>
+<g font-family="system-ui,sans-serif" text-anchor="middle"><text x="267" y="425" fill="#aef3c6" font-size="23" font-weight="650">Sheltered</text><text x="267" y="449" fill="#d5ebdf" font-size="17">Warmer · dry</text><text x="500" y="425" fill="#9ce4fb" font-size="23" font-weight="650">Exposed</text><text x="500" y="449" fill="#d5e9f2" font-size="17">Cooler · dew</text><text x="360" y="501" font-size="17" fill="#a3b6c8">Same surrounding air temperature</text></g>
+</svg>

@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An interactive explainer on sky cooling, dew and frost, infrared weather sensing, and radiative cooling technology.">
+<title>Night Sky Thermodynamics | Why the same air wets one pane</title>
+<style>
+:root{color-scheme:dark;--bg:#0a101a;--panel:#111d2b;--line:#293b4c;--muted:#a3b6c8;--ink:#e9f1f7;--ice:#75d5f0;--warm:#ffbc70;--green:#8cdeab;--bad:#ff9f97;--max:1120px}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--ice)}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--warm);outline-offset:3px}header{position:sticky;top:0;z-index:10;background:#0a101aee;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}nav{max-width:var(--max);margin:auto;padding:12px 24px;display:flex;align-items:center;gap:20px;overflow:auto;white-space:nowrap}nav a{text-decoration:none;font-size:.86rem;color:var(--muted)}nav .brand{font-weight:750;color:var(--ink);margin-right:auto}main{max-width:var(--max);margin:auto;padding:0 24px 64px}section{padding:68px 0;border-top:1px solid var(--line);scroll-margin-top:66px}.hero{min-height:580px;display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:34px;padding:70px 0 55px;border:0}.kicker{font-size:.76rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--ice)}h1,h2,h3{line-height:1.17;letter-spacing:-.035em;margin:0 0 16px}h1{font-size:clamp(2.6rem,6.2vw,5.4rem);font-weight:650}h2{font-size:clamp(1.85rem,4vw,3rem);max-width:830px}h3{font-size:1.3rem;letter-spacing:-.02em}p{margin:0 0 1.1em}.lede{font-size:1.2rem;color:var(--muted);max-width:720px}.hero p{font-size:1.12rem;color:var(--muted)}.cta{display:inline-block;padding:12px 19px;color:var(--bg);background:var(--ice);text-decoration:none;border-radius:8px;font-weight:700}.figure,.panel,.lab{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:20px}.figure{padding:14px}.figure img{width:100%;display:block}.figure figcaption,.note,.caption{font-size:.85rem;color:var(--muted);line-height:1.5}.figure figcaption{padding:10px 8px 3px}.split{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}.wide{grid-column:1/-1}.equation{font-family:Georgia,serif;font-size:clamp(1rem,2vw,1.4rem);color:var(--ice);margin:18px 0;padding:14px 16px;background:#0b1623;border-left:3px solid var(--ice);overflow-wrap:anywhere}.callout{padding:16px 20px;border-left:3px solid var(--warm);background:#33271f;color:#ffe5c9;border-radius:0 10px 10px 0}.lab{margin-top:26px;padding:clamp(16px,3vw,28px)}.lab-title{display:flex;gap:16px;align-items:center;margin-bottom:10px}.lab-tag{background:#26384b;border:1px solid #385269;border-radius:6px;color:var(--ice);font-weight:700;font-size:.78rem;white-space:nowrap;padding:4px 8px}.lab-title h3{margin:0}.choices{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px}.choice{border:1px solid #365065;background:#0d1927;color:var(--ink);border-radius:8px;padding:10px 13px;text-align:left}.choice[aria-pressed=true]{border-color:var(--ice);background:#193242;color:var(--ice)}.choice:hover{border-color:#81bdd0}.question{font-weight:650;margin:18px 0 7px}.action{border:none;background:var(--ice);color:#07121b;padding:11px 18px;border-radius:8px;font-weight:750}.action:disabled{opacity:.45;cursor:not-allowed}.result{margin-top:20px;border-top:1px solid var(--line);padding-top:18px}.result[hidden]{display:none}.feedback{padding:13px 16px;background:#172d38;border:1px solid #345461;border-radius:9px;margin-bottom:15px}.feedback.good{background:#123225;border-color:#387650}.feedback.bad{background:#322622;border-color:#7c5842}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:16px 0}.metric{background:#0c1724;border:1px solid #25394c;border-radius:10px;padding:12px}.metric small{display:block;color:var(--muted);font-size:.8rem}.metric strong{display:block;font-size:1.6rem;font-variant-numeric:tabular-nums;line-height:1.35}.metric .wet{color:var(--ice)}.metric .dry{color:var(--green)}.chart{width:100%;display:block;min-height:180px;overflow:visible}.chart text{font-family:system-ui,sans-serif;fill:#a3b6c8;font-size:12px}.chart .axis{stroke:#567084;stroke-width:1}.chart .grid{stroke:#293b4c;stroke-width:1}.chart .mark{fill:#e9f1f7;font-size:13px;font-weight:650}.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.85rem;color:var(--muted);margin:8px 0}.swatch{display:inline-block;width:13px;height:4px;vertical-align:middle;margin-right:6px;background:var(--c)}table{border-collapse:collapse;width:100%;font-size:.92rem}td,th{padding:11px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--muted);font-weight:600}.table-wrap{overflow-x:auto}.checkbox-list{display:grid;gap:8px}.checkbox-list label{display:flex;gap:12px;align-items:flex-start;padding:12px;background:#0d1927;border:1px solid var(--line);border-radius:8px}.checkbox-list input{margin-top:6px;accent-color:var(--ice)}.scenario-desc{color:var(--muted);min-height:3em}.source-list li{margin:10px 0}.footer{padding:35px 0;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}.two-col-list{display:grid;grid-template-columns:1fr 1fr;gap:16px}.mini{padding:14px;background:#0d1927;border-radius:10px}.mini strong{color:var(--ice)}.spaced{margin-top:22px}summary{cursor:pointer;font-weight:650;color:var(--ice)}details{margin-top:18px}code{font-size:.9em;color:#cde5f0}svg{max-width:100%}.vis-label{font-size:13px;color:var(--muted)}@media(max-width:780px){.hero,.split,.two-col-list{grid-template-columns:1fr}.hero{padding:48px 0;min-height:auto;gap:16px}main{padding:0 17px 40px}section{padding:45px 0}nav{padding:10px 16px;gap:15px}.figure{margin:0}.lab{padding:15px}.choices{gap:7px}.choice{font-size:.9rem}.chart text{font-size:13px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Cool colors follow the sky-facing pane. Amber marks radiation or heat coming back. */
+:root{--bg:#08111e;--panel:#101e2e;--line:#2d4056;--muted:#adbfd1;--ink:#f3f6f3;--ice:#83def4;--warm:#ffc08b;--green:#9bddac;--max:1080px}
+body{font-size:17px} h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.035em}
+h1{line-height:.99;font-size:clamp(3.15rem,7.1vw,5.6rem)}
+h2{line-height:1.06;font-size:clamp(2.25rem,5.4vw,3.9rem);margin-bottom:23px}
+.hero{min-height:560px;grid-template-columns:.95fr 1.05fr;gap:30px}
+.hero p{max-width:42ch}
+.hero figure{margin:0}
+.hero-links{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;font-size:.94rem}
+.cta{border-radius:5px}
+.kicker{text-transform:none;letter-spacing:.045em;font-size:.85rem}
+.fundamentals{margin-top:28px}
+.science-figure{margin:0}
+.science-figure.lab{margin:26px 0 0}
+.science-figure figcaption{color:var(--muted);font-size:.88rem;line-height:1.55;margin-top:16px}
+.science-figure .viz-heading{display:flex;justify-content:space-between;align-items:start;gap:12px 24px;flex-wrap:wrap}
+.viz-heading h3{margin:0 0 8px}
+.viz-heading .choices{margin:0}
+.viz-heading .note{margin-bottom:12px}
+.viz-heading .action{white-space:nowrap}
+.dew-scale{height:185px;position:relative;margin:12px 0 8px}
+.dew-band{position:absolute;inset:82px 0 auto;height:22px;background:linear-gradient(to right,#18556e 50%,#283949 50%);border-radius:4px}
+.temp-mark{position:absolute;top:82px;left:var(--position);height:22px;width:2px;background:var(--marker,var(--ink))}
+.temp-mark span{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap;font-size:.79rem;color:var(--muted);line-height:1.35}
+.temp-mark strong{display:block;font-size:1.2rem;color:var(--marker,var(--ink))}
+.temp-a{--position:15%;--marker:var(--ice)}
+.temp-limit{--position:50%;--marker:var(--green)}
+.temp-b{--position:68%;--marker:var(--warm)}
+.temp-air{--position:86%}
+.temp-limit span,.temp-air span{top:34px;bottom:auto}
+canvas{display:block;width:100%;max-width:100%}
+#spectrum-canvas{height:280px}
+#wall-canvas{height:230px;border:1px solid var(--line);border-radius:8px}
+#replay-chart{height:200px}
+.range-row{margin:15px 0 8px;display:grid;gap:5px}
+.range-row label{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:.92rem}
+.range-row output{color:var(--ice);font-variant-numeric:tabular-nums}
+.range-row input{width:100%;accent-color:var(--ice);margin:0;cursor:pointer;min-height:29px}
+.swatch.dashed{background:repeating-linear-gradient(to right,var(--c) 0 5px,transparent 5px 8px);width:23px}
+.window-key::before{content:"";display:inline-block;width:12px;height:10px;background:#22435a;margin-right:6px}
+.wall-layout{display:grid;grid-template-columns:1.45fr 1fr;gap:22px}
+.wall-layout>*{min-width:0}
+.wall-readout{display:grid;align-content:start;gap:10px}
+.wall-readout>div{background:#0a1624;padding:11px 14px;border-left:2px solid #2f4a63}
+.wall-readout span,.wall-readout small{display:block;font-size:.8rem;color:var(--muted)}
+.wall-readout strong{display:block;color:var(--ice);font-size:1.45rem;line-height:1.25;font-variant-numeric:tabular-nums}
+.factor-track{height:4px;background:#283949;margin:8px 0 3px;border-radius:2px}
+.factor-track div{width:7.2%;height:100%;background:var(--ice);border-radius:2px;transition:width .2s ease}
+.replay-scene{--day:0;position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:end;padding:23px 10px 8px;min-height:155px;background:#0b1727;border-radius:8px 8px 0 0}
+.replay-glow{position:absolute;inset:0;z-index:-1;opacity:var(--day);background:linear-gradient(122deg,#9c5f45,#283849 53%,#0b1727 78%)}
+.replay-pane{text-align:center}
+.replay-pane strong{font-size:.8rem;line-height:1.3}
+.glass{position:relative;width:min(115px,85%);height:76px;margin:0 auto 7px;border:2px solid #75accb;border-radius:9px 18px 6px 6px;background:linear-gradient(133deg,#2b4b66,#152b43 60%,#203952)}
+.replay-b .glass{border-color:#a1988b}
+.glass i{position:absolute;width:8px;height:11px;border-radius:60% 60% 55% 55%;transform:rotate(12deg);background:#a8e7ff;box-shadow:inset 2px 2px 2px #5ca4c8;opacity:var(--wet,0);scale:var(--drop-size,.55)}
+.glass i:nth-child(1){top:16%;left:19%}
+.glass i:nth-child(2){top:32%;left:49%}
+.glass i:nth-child(3){top:26%;left:78%}
+.glass i:nth-child(4){top:61%;left:26%}
+.glass i:nth-child(5){top:66%;left:62%}
+.glass i:nth-child(6){top:56%;left:82%}
+.replay-readout{display:grid;grid-template-columns:1fr 1fr;text-align:center;background:#0b1727;border-radius:0 0 8px 8px;padding:0 8px 11px;margin-bottom:12px;font-variant-numeric:tabular-nums}
+.replay-readout strong,.replay-readout span{display:block}
+.replay-readout strong{color:var(--ice);font-size:1.35rem}
+.replay-readout div+div strong{color:var(--warm)}
+.replay-readout span{color:var(--muted);font-size:.82rem}
+.replay-jumps{margin-bottom:0}
+@media(max-width:780px){.hero,.wall-layout{grid-template-columns:1fr}
+.hero{min-height:0;gap:28px}
+.hero-copy{padding-right:8px}
+.viz-heading .note{margin-bottom:8px}
+#wall-canvas{height:195px}}
+@media(max-width:480px){body{font-size:16px}
+.hero-links{align-items:flex-start;flex-direction:column}
+.dew-scale{height:156px}
+.wall-readout{gap:7px}
+#spectrum-canvas{height:226px}
+#replay-chart{height:176px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+.case-list{margin:24px 0}
+.case{border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(140px,.33fr) 1fr;gap:18px 28px;padding:24px 0}
+.case h3{margin:0 0 8px}
+.case p{max-width:72ch;margin-bottom:12px}
+.case-number strong{display:block;color:var(--ice);font:400 clamp(1.7rem,4vw,2.35rem)/1.12 Georgia,serif;letter-spacing:-.03em}
+.case-number small,.case-source{display:block;color:var(--muted);font-size:.84rem}
+.case-number small{margin-top:5px}
+.case p.case-source{margin:0}
+.solar-bars{display:grid;gap:9px}
+.solar-bars>div{display:grid;grid-template-columns:145px 1fr 86px;gap:12px;align-items:center;font-size:.86rem}
+.solar-bars strong{text-align:right;font-size:.85rem;white-space:nowrap}
+.flux-track{background:#1d2f43;height:10px;border-radius:3px;overflow:hidden}
+.flux-track>div{height:100%;border-radius:3px;transition:width .22s ease}
+.loss-bar{width:35.294%;background:var(--ice)}
+#sun-bar{width:15%;background:var(--warm)}
+.solar-balance{font-variant-numeric:tabular-nums;color:var(--ice);font-weight:700;margin:9px 0}
+@media(max-width:570px){.case{grid-template-columns:1fr;gap:12px}
+.solar-bars>div{grid-template-columns:105px 1fr 78px;gap:7px;font-size:.77rem}
+.solar-bars strong{font-size:.77rem}}
+#replay-mass{height:166px}
+@media(max-width:570px){nav{flex-wrap:wrap;gap:4px 10px;padding:8px 14px}
+nav .brand{flex-basis:100%;font-size:.86rem}
+nav a{font-size:.75rem}
+section{scroll-margin-top:80px}}
+@media(max-width:480px){#replay-mass{height:142px}}
+</style>
+</head>
+<body>
+<header><nav aria-label="Contents"><a class="brand" href="#top">Night Sky Thermodynamics</a><a href="#dew">Dew</a><a href="#sky">The sky</a><a href="#walls">Shielding</a><a href="#dawn">Dawn</a><a href="#applications">Applications</a><a href="#test">Field tests</a></nav></header>
+<main id="top">
+<div class="hero">
+<div class="hero-copy"><h1>The coldness of the night sky.</h1>
+<p>Two glass panes sit in the same 7°C air. By dawn, one is wet and the other is dry. After sunrise, the wet pane can even be the warmer one.</p>
+<p>To explain both observations, track where heat goes and how much liquid the glass has already collected.</p>
+<div class="hero-links"><a class="cta" href="#dew">Start with the two panes</a><a href="#applications">Explore the applications</a></div></div>
+<figure class="figure"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MjAgNTMwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlNoZWx0ZXJlZCB2ZXJzdXMgc2t5LWV4cG9zZWQgcGFuZSI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iaGVyb1NreSIgeDI9IjAiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjMGExNDI4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMmE0OTYxIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9Imhlcm9XYWxsIiB4Mj0iMSIgeTI9IjAiPjxzdG9wIHN0b3AtY29sb3I9IiM1MTQ2M2UiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM5ZjdiNTciLz48L2xpbmVhckdyYWRpZW50PjxtYXJrZXIgaWQ9Imhlcm9XYXJtIiBtYXJrZXJXaWR0aD0iOCIgbWFya2VySGVpZ2h0PSI4IiByZWZYPSI3IiByZWZZPSIzIiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0wIDBMOCAzTDAgNloiIGZpbGw9IiNmZmJjNzAiLz48L21hcmtlcj48bWFya2VyIGlkPSJoZXJvQ29sZCIgbWFya2VyV2lkdGg9IjgiIG1hcmtlckhlaWdodD0iOCIgcmVmWD0iNyIgcmVmWT0iMyIgb3JpZW50PSJhdXRvIj48cGF0aCBkPSJNMCAwTDggM0wwIDZaIiBmaWxsPSIjNzVkNWYwIi8+PC9tYXJrZXI+PC9kZWZzPgo8cmVjdCB3aWR0aD0iNzIwIiBoZWlnaHQ9IjUzMCIgcng9IjE4IiBmaWxsPSJ1cmwoI2hlcm9Ta3kpIi8+CjxnIGZpbGw9IiNkNmVhZmYiIG9wYWNpdHk9Ii44Ij48Y2lyY2xlIGN4PSI1MiIgY3k9IjQxIiByPSIxLjQiLz48Y2lyY2xlIGN4PSIyNDAiIGN5PSI0NCIgcj0iMS43Ii8+PGNpcmNsZSBjeD0iMzM1IiBjeT0iNzYiIHI9IjEuMyIvPjxjaXJjbGUgY3g9IjQwNCIgY3k9IjMyIiByPSIxLjciLz48Y2lyY2xlIGN4PSI1OTAiIGN5PSI0MCIgcj0iMS4yIi8+PGNpcmNsZSBjeD0iNjc3IiBjeT0iMTA1IiByPSIxLjIiLz48Y2lyY2xlIGN4PSI0NjMiIGN5PSIxMjgiIHI9IjEuNCIvPjwvZz4KPGcgZm9udC1mYW1pbHk9InN5c3RlbS11aSxzYW5zLXNlcmlmIiBmaWxsPSIjZThmM2ZjIj48dGV4dCB4PSIzNjAiIHk9IjI2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE0IiBsZXR0ZXItc3BhY2luZz0iMiI+UkFESUFUSVZFIEVOVklST05NRU5UPC90ZXh0Pjx0ZXh0IHg9IjUyMCIgeT0iNjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI2NTAiPkNvbGQgc2t5PC90ZXh0Pjx0ZXh0IHg9IjUyMCIgeT0iODgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNhNWM5ZGYiIGZvbnQtc2l6ZT0iMTUiPkxvdyBpbmNvbWluZyBsb25nd2F2ZSBmbHV4PC90ZXh0PjwvZz4KPHBhdGggZD0iTTAgMzk4TDcyMCAzOThWNTMwSDBaIiBmaWxsPSIjMTUyMDJhIi8+PHBhdGggZD0iTTI0IDM5OEg2OTYiIHN0cm9rZT0iIzZhODk5NyIgb3BhY2l0eT0iLjQiLz4KPHBhdGggZD0iTTQwIDM5OFYxMTFIMTU1VjM5OFoiIGZpbGw9InVybCgjaGVyb1dhbGwpIiBzdHJva2U9IiNiY2FhOGIiIHN0cm9rZS13aWR0aD0iMiIvPgo8ZyBzdHJva2U9IiMzYzM1MmUiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iLjQiPjxwYXRoIGQ9Ik00MCAxNThIMTU1TTQwIDIwNUgxNTVNNDAgMjUySDE1NU00MCAyOTlIMTU1TTQwIDM0NkgxNTUiLz48cGF0aCBkPSJNMTAwIDExMVYxNThNNzggMTU4VjIwNU0xMDAgMjA1VjI1Mk03OCAyNTJWMjk5TTEwMCAyOTlWMzQ2TTc4IDM0NlYzOTgiLz48L2c+Cjx0ZXh0IHg9Ijk4IiB5PSIxNDEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmYwY2YiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWkiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2NTAiPldhbGw8L3RleHQ+CjxyZWN0IHg9IjI1NyIgeT0iMTY1IiB3aWR0aD0iMTgiIGhlaWdodD0iMjA4IiByeD0iNyIgZmlsbD0iIzhjZGVhYiIgc3Ryb2tlPSIjZDZmYWU2IiBzdHJva2Utd2lkdGg9IjIiLz48cmVjdCB4PSI0OTAiIHk9IjE2NSIgd2lkdGg9IjE4IiBoZWlnaHQ9IjIwOCIgcng9IjciIGZpbGw9IiM3NWQ1ZjAiIHN0cm9rZT0iI2Q5ZjZmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxnIHN0cm9rZT0iI2ZmYmM3MCIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIiBtYXJrZXItZW5kPSJ1cmwoI2hlcm9XYXJtKSI+PHBhdGggZD0iTTE2MiAxOTNMMjQ5IDE5MyIvPjxwYXRoIGQ9Ik0xNjIgMjQ3TDI0OSAyNDciLz48cGF0aCBkPSJNMTYyIDMwMUwyNDkgMzAxIi8+PC9nPgo8ZyBzdHJva2U9IiM3NWQ1ZjAiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIgbWFya2VyLWVuZD0idXJsKCNoZXJvQ29sZCkiPjxwYXRoIGQ9Ik01MTAgMTk5UTU1OCAxNDUgNjA1IDEwNCIvPjxwYXRoIGQ9Ik01MTAgMjQ4UTYwNSAxNzYgNjY2IDEyNSIvPjxwYXRoIGQ9Ik01MTAgMzAwUTYyMiAyNDQgNjk0IDE4OCIvPjwvZz4KPGcgZmlsbD0iI2MwZjNmZiIgc3Ryb2tlPSIjNTJiOWUxIj48Y2lyY2xlIGN4PSI1MTAiIGN5PSIyMDciIHI9IjQiLz48Y2lyY2xlIGN4PSI1MTIiIGN5PSIyNDQiIHI9IjYiLz48Y2lyY2xlIGN4PSI1MTAiIGN5PSIyODQiIHI9IjMuOCIvPjxjaXJjbGUgY3g9IjUxMiIgY3k9IjMyNSIgcj0iNSIvPjxjaXJjbGUgY3g9IjUxMCIgY3k9IjM0NSIgcj0iMy44Ii8+PC9nPgo8ZyBmb250LWZhbWlseT0ic3lzdGVtLXVpLHNhbnMtc2VyaWYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjx0ZXh0IHg9IjI2NyIgeT0iNDI1IiBmaWxsPSIjYWVmM2M2IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iNjUwIj5TaGVsdGVyZWQ8L3RleHQ+PHRleHQgeD0iMjY3IiB5PSI0NDkiIGZpbGw9IiNkNWViZGYiIGZvbnQtc2l6ZT0iMTciPldhcm1lciDCtyBkcnk8L3RleHQ+PHRleHQgeD0iNTAwIiB5PSI0MjUiIGZpbGw9IiM5Y2U0ZmIiIGZvbnQtc2l6ZT0iMjMiIGZvbnQtd2VpZ2h0PSI2NTAiPkV4cG9zZWQ8L3RleHQ+PHRleHQgeD0iNTAwIiB5PSI0NDkiIGZpbGw9IiNkNWU5ZjIiIGZvbnQtc2l6ZT0iMTciPkNvb2xlciDCtyBkZXc8L3RleHQ+PHRleHQgeD0iMzYwIiB5PSI1MDEiIGZvbnQtc2l6ZT0iMTciIGZpbGw9IiNhM2I2YzgiPlNhbWUgc3Vycm91bmRpbmcgYWlyIHRlbXBlcmF0dXJlPC90ZXh0PjwvZz4KPC9zdmc+Cg==" alt="Original diagram of two glass panes, one sheltered by a wall and one exposed to the night sky; only the exposed pane collects dew."><figcaption>The exposed pane loses more heat by infrared exchange. The wall blocks part of its neighbor’s view of the sky and radiates toward the glass. Both panes emit and absorb infrared.</figcaption></figure>
+</div>
+<section id="dew">
+<h2>Three temperatures explain the dew.</h2>
+<p class="lede">The air temperature helps set the heat flow into the glass. The dew point sets the condensation threshold. The glass has its own temperature, determined by the energy it gains and loses.</p>
+<div class="split">
+<div><h3>What the dew point measures</h3>
+<p>Relative humidity is the ratio of the actual water-vapor pressure <var>e</var> to the saturation pressure at air temperature. The dew point is the temperature at which that same <var>e</var> would saturate the air over liquid water.</p>
+<div class="equation">e = RH × e<sub>sat</sub>(T<sub>air</sub>) = e<sub>sat</sub>(T<sub>dew</sub>)</div>
+<p>At the interface, a colder surface lowers the saturation pressure. When <var>e</var> in the nearby air exceeds <var>e</var><sub>sat</sub> at the glass, vapor diffuses toward the surface and can condense. Above the threshold an existing film tends to evaporate. Relative humidity enters the equation as a fraction.</p>
+</div>
+<figure class="panel science-figure">
+<h3>Same air at 7°C and 87% RH</h3>
+<div class="dew-scale" role="img" aria-label="Illustrative example: pane A at 3 degrees is below the 5 degree dew point. Pane B at 6 degrees is above it. The air is 7 degrees.">
+<div class="dew-band"></div>
+<div class="temp-mark temp-a"><span><strong>3°C</strong>Pane A</span></div>
+<div class="temp-mark temp-limit"><span><strong>5°C</strong>Dew point</span></div>
+<div class="temp-mark temp-b"><span><strong>6°C</strong>Pane B</span></div>
+<div class="temp-mark temp-air"><span><strong>7°C</strong>Air</span></div>
+</div>
+<figcaption>A collects dew if it stays below the threshold. B stays dry if it starts dry. The pane temperatures in this illustration are rounded examples.</figcaption>
+</figure></div>
+</section>
+<section id="sky">
+<h2>What makes the sky radiometrically cold?</h2>
+<p class="lede">The pane emits thermal infrared and absorbs infrared from everything it faces. At 280 K, a black surface emits about 349 W/m² in total. A clear sky sends back less. The difference drives cooling even as the air supplies sensible heat.</p>
+<div class="split fundamentals">
+<div><h3>From temperature to spectrum</h3>
+<p>Planck’s law gives the distribution by wavelength. Integrating over all wavelengths and the outward hemisphere gives the Stefan–Boltzmann flux <strong>σT⁴</strong>. Use kelvin in that expression. Wien’s law puts the wavelength peak at <strong>2898 μm·K / T</strong>, or about 10.35 μm at 280 K.</p>
+</div>
+<div><h3>From spectrum to sky brightness</h3>
+<p>Much of the <strong>8–13 μm window</strong> passes infrared more readily than neighboring bands. Real spectra have absorption structure, including ozone near 9.6 μm. Looking toward the horizon lengthens the path through absorbing air. In a plane-parallel slab the optical path grows by 1/cos θ, where θ is measured from overhead. Low cloud often replaces the dim window with emission from a relatively warm cloud base.</p>
+</div></div>
+<figure class="lab science-figure" id="spectrum-view">
+<div class="viz-heading"><div><h3>What the sky sends back</h3><p class="note">Compare the signal along one line of sight with the emission of a black surface at 7°C.</p></div>
+<div class="choices" role="group" aria-label="Sky conditions" id="view-weather">
+<button class="choice" data-value="clear" aria-pressed="true">Clear</button><button class="choice" data-value="humid" aria-pressed="false">Humid</button><button class="choice" data-value="cloud" aria-pressed="false">Opaque cloud</button>
+</div></div>
+<div class="spectrum-display"><canvas id="spectrum-canvas" role="img" aria-label="Toy thermal infrared spectrum showing less downward sky radiance in the 8–13 micrometre window."></canvas></div>
+<div class="legend"><span><i class="swatch" style="--c:var(--ice)"></i>7°C black surface</span><span><i class="swatch dashed" style="--c:var(--warm)"></i>Sky toward pane</span><span class="window-key">8–13 μm window</span></div>
+<div class="range-row"><label for="sky-angle">Angle from overhead <output id="sky-angle-value" for="sky-angle">0°</output></label><input id="sky-angle" type="range" min="0" max="80" value="0" step="1"></div>
+<figcaption id="spectrum-caption">In this clear zenith case, the model transmits 80% of the window-band radiance from behind the air column.</figcaption>
+</figure>
+<div class="split spaced">
+<div><h3>Every direction has a radiance</h3><p>In the isothermal slab above, a fraction <var>τ</var><sub>λ</sub> of the background gets through. The slab emits the remaining fraction of its blackbody radiance. With a negligible space background, <strong>I<sub>sky,λ</sub> ≈ (1 − τ<sub>λ</sub>) B<sub>λ</sub>(T<sub>air</sub>)</strong>. Kirchhoff’s law equates emissivity and absorptivity at each wavelength and direction. A real atmosphere emits from layers at different temperatures.</p></div>
+<div><h3>One number for a whole sky</h3><p>Effective sky temperature is shorthand for measured downwelling broadband flux, <strong>L↓ = σT<sub>sky</sub>⁴</strong>, integrated over the hemisphere above a horizontal receiver. For example, <strong>L↓ = 262 W/m²</strong> corresponds to about <strong>−12.5°C</strong>. A thermometer in the air can still read 7°C. Thermal cameras instead infer brightness temperatures from radiance in their instrument bands.</p></div>
+</div>
+<div class="lab" id="spectral-lab"><div class="lab-title"><span class="lab-tag">Investigation 1</span><h3>Can a surface cool better by emitting less?</h3></div><p>Compare a gray emitter with a hypothetical selective emitter. They have the same emissivity in the atmospheric window, but the selective surface barely emits outside it. Both have the same convective heat-transfer coefficient. The colder surface receives more sensible heat from the air.</p>
+<div class="question">Choose the atmospheric condition.</div><div class="choices" id="spec-weather"><button class="choice" data-value="clear" aria-pressed="true">Clear, dry sky</button><button class="choice" data-value="humid" aria-pressed="false">Humid sky</button><button class="choice" data-value="cloud" aria-pressed="false">Opaque low cloud</button></div>
+<div class="question">Predict the coldest equilibrium surface.</div><div class="choices" id="spec-pred"><button class="choice" data-value="gray" aria-pressed="false">Gray emitter</button><button class="choice" data-value="selective" aria-pressed="false">Selective emitter</button><button class="choice" data-value="same" aria-pressed="false">Essentially equal</button></div><button class="action" id="spec-run" disabled>Test prediction</button><div id="spec-result" class="result" hidden aria-live="polite"></div><details><summary>Model assumptions</summary><p class="note">Planck flux integrated over 8–13 μm, with the other band obtained by subtracting that integral from σT⁴; emissivity 0.9 in the window for both surfaces, 0.9 gray vs 0.05 selective outside. The sky's downwelling spectrum uses an isothermal slab at 280.15 K with band transmittance 0.8, 0.35 or 0.0; outside the window it is opaque. Horizontal unobstructed sky view, sensible heat coefficient 6 W m⁻² K⁻¹. This spectral experiment models dry emitters and omits the extra energy released by dew or frost.</p></details></div></section>
+<section id="walls">
+<h2>A wall changes the heat balance without changing the air.</h2>
+<p class="lede">Nearby surfaces replace part of the sky in the pane’s field of view. What matters is their projected solid angle. A direction along the pane contributes less than one facing it head-on.</p>
+<div class="split fundamentals">
+<div><h3>Start with the geometry</h3><p>The sky view factor <var>F</var> is the fraction of diffuse emission directed toward visible sky. In the integral <var>F</var> = (1/π) ∫<sub>sky</sub> cos θ dΩ, θ is measured from the surface normal. For an upright pane with an open horizon, sky occupies the upper half of its outward hemisphere, so <var>F</var> = 0.5. For an infinitely wide wall a distance <var>d</var> away and rising <var>H</var> above the center of a small pane,</p>
+<div class="equation">F = ½(1 − H / √(H² + d²))</div><p>At 0.8 m from a wall rising 2 m above the pane center, the sky fraction falls to 3.6%. The wall still emits infrared toward the pane. Its own temperature matters.</p></div>
+<div><h3>Then balance the fluxes</h3><div class="equation">q<sub>rad</sub> = εσ[T<sub>w</sub>⁴ − FT<sub>sky</sub>⁴ − (1−F)T<sub>sur</sub>⁴]</div>
+<p>Positive <var>q</var><sub>rad</sub> means outward heat loss. At dry equilibrium it equals the sensible input <var>h</var>(<var>T</var><sub>air</sub> − <var>T</var><sub>w</sub>). Here <var>h</var> includes coupling through the air on both sides, and the wall and ground are held at air temperature. Each term is in W/m².</p>
+<p>To predict dew onset, evaluate the dry balance at the dew point. If the pane still loses heat there, it will cross the threshold given enough time. Latent heat release then changes the balance.</p></div>
+</div>
+<figure class="lab science-figure" id="wall-view">
+<div class="viz-heading"><div><h3>Move the wall</h3><p class="note">Pane A stays exposed, with a dry equilibrium of 3.45°C. Change the sky seen by B and compare its equilibrium with the 5.0°C dew point.</p></div></div>
+<div class="wall-layout">
+<div><canvas id="wall-canvas" role="img" aria-label="Side-view sketch of a pane and a wall, with the sightline over the wall top."></canvas>
+<div class="range-row"><label for="wall-distance">Distance to wall <output id="wall-distance-value" for="wall-distance">0.8 m</output></label><input id="wall-distance" type="range" min="0.2" max="12" value="0.8" step="0.1"></div></div>
+<div class="wall-readout">
+<div><span>B’s sky view factor</span><strong id="wall-factor">3.6%</strong><div class="factor-track" aria-hidden="true"><div id="wall-meter"></div></div><small>Open vertical pane = 50%</small></div>
+<div><span>B’s dry equilibrium</span><strong id="wall-temp">6.75°C</strong><small id="wall-outcome">Above dew point</small></div>
+<div><span>B’s net cooling at the dew point</span><strong id="wall-margin">−21.9 W/m²</strong><small id="wall-margin-note">B cannot cool through the threshold</small></div>
+</div></div>
+<figcaption>The colored wedge shows a side-view sightline. The view factor accounts for the full hemisphere and the cosine projection. This gray-sky model holds humidity, wind and ground temperature fixed.</figcaption>
+</figure>
+<details><summary>Estimate the temperature drop without a solver</summary><div class="equation">T<sub>air</sub> − T<sub>w</sub> ≈ εσF(T<sub>air</sub>⁴ − T<sub>sky</sub>⁴) / (h + 4εσT<sub>air</sub>³)</div>
+<p>Linearize the pane’s emitted flux around air temperature. The numerator is the initial longwave deficit. The denominator adds the sensible response <var>h</var> to the radiative response, about 4.5 W m⁻² K⁻¹ for this glass near 280 K. For the exposed pane the numerator is about 44 W/m², giving a drop of roughly 3.5°C. This estimate assumes dry glass, no sun and surroundings at air temperature.</p></details>
+<div class="lab"><div class="lab-title"><span class="lab-tag">Investigation 2</span><h3>Counterfactual dew detective</h3></div><p>Two otherwise identical vertical surfaces start dry. Change only one physical condition and predict which crosses the dew point. After revealing the outcome, use the counterfactual table to identify the causal variable.</p><div class="question">Select a counterfactual.</div><div class="choices" id="dew-scenario"><button class="choice" data-value="base" aria-pressed="true">Clear, calm night</button><button class="choice" data-value="cloud" aria-pressed="false">Low cloud</button><button class="choice" data-value="wind" aria-pressed="false">Strong wind</button><button class="choice" data-value="humid" aria-pressed="false">Near saturation</button><button class="choice" data-value="distance" aria-pressed="false">Move wall away</button><button class="choice" data-value="swap" aria-pressed="false">Swap exposure</button></div><p class="scenario-desc" id="scenario-desc"></p><div class="question">Which pane will begin to collect dew?</div><div class="choices" id="dew-pred"><button class="choice" data-value="A" aria-pressed="false">A only</button><button class="choice" data-value="B" aria-pressed="false">B only</button><button class="choice" data-value="both" aria-pressed="false">Both</button><button class="choice" data-value="none" aria-pressed="false">Neither</button></div><button class="action" id="dew-run" disabled>Reveal and explain</button><div id="dew-result" class="result" hidden aria-live="polite"></div><details><summary>Model assumptions</summary><p class="note">Dry equilibrium solved numerically to bracket threshold crossing. Ambient air and surrounding wall/ground/cabin are isothermal at 7°C, glass emissivity 0.9, horizontal integrated effective sky emissivity transferred as a diffuse gray sky. Dew point estimated with Magnus coefficients (17.625, 243.04°C). h combines exterior sensible transfer and cabin-side coupling. Variations change only the stated model input; in reality humidity, clouds, wind and sky emissivity are coupled.</p></details></div></section>
+<section id="dawn">
+<h2>The warmer pane can stay wet after sunrise.</h2>
+<p class="lede">The dew point tells you which way water is moving. To know whether the glass is wet, you also need the amount of water accumulated up to that moment.</p>
+<div class="split fundamentals">
+<div><h3>Water changes the thermal balance</h3><div class="equation">C dT/dt = h(T<sub>air</sub> − T) − q<sub>rad</sub> + q<sub>sun</sub> + L<sub>v</sub> dm/dt</div>
+<p><var>C</var> is the pane’s heat capacity per unit area and <var>m</var> is its water mass per unit area. Condensation releases latent heat. Evaporation draws that heat back. The same film that reveals overnight cooling can slow the morning warm-up.</p></div>
+<div><h3>Warming and drying have separate clocks</h3><p>First the sunlit pane crosses the dew point and the flux reverses. Then it can overtake the shaded pane in temperature. Only after the remaining film evaporates does it dry completely. The order and timing depend on the solar input, air movement and water collected overnight.</p></div>
+</div>
+<figure class="lab science-figure" id="replay">
+<div class="viz-heading"><div><h3>Watch the night turn into morning</h3><p class="note">A faces open sky and receives sun at dawn. B faces a wall and stays shaded.</p></div><button class="action" id="replay-play">Play the night</button></div>
+<div class="replay-scene" id="replay-scene" aria-hidden="true">
+<div class="replay-glow"></div>
+<div class="replay-pane replay-a"><div class="glass"><i></i><i></i><i></i><i></i><i></i><i></i></div><strong>A · open sky</strong></div>
+<div class="replay-pane replay-b"><div class="glass"><i></i><i></i><i></i><i></i><i></i><i></i></div><strong>B · by wall</strong></div>
+</div>
+<div class="replay-readout">
+<div><strong id="replay-a-temp">7.0°C</strong><span id="replay-a-water">0.0 g/m² liquid on A</span></div>
+<div><strong id="replay-b-temp">7.0°C</strong><span id="replay-b-water">0.0 g/m² liquid on B</span></div>
+</div>
+<canvas id="replay-chart" role="img" aria-label="Temperature trajectories for the two panes, with the dew point and a moving time marker."></canvas>
+<div class="legend"><span><i class="swatch" style="--c:var(--ice)"></i>A</span><span><i class="swatch" style="--c:var(--warm)"></i>B</span><span><i class="swatch dashed" style="--c:var(--green)"></i>Dew point</span></div>
+<canvas id="replay-mass" role="img" aria-label="Liquid water per square metre on the two panes, with a moving time marker synchronized to the temperature plot."></canvas>
+<div class="range-row"><label for="replay-time">Simulation time <output id="replay-clock" for="replay-time">480 min before sunrise</output></label><input id="replay-time" type="range" min="-480" max="150" value="-480" step="1"></div>
+<div class="choices replay-jumps" role="group" aria-label="Jump to event"><button class="choice" data-replay="sunrise">Sunrise</button><button class="choice" data-replay="warmer">Warmer and wet</button><button class="choice" data-replay="dry">A dries</button></div>
+<figcaption id="replay-caption">Both panes start dry at air temperature. The motion shows the model’s thermal history. Droplets indicate accumulated water rather than drop size or count.</figcaption>
+</figure>
+<div class="lab"><div class="lab-title"><span class="lab-tag">Investigation 3</span><h3>Replay a night and its sunrise</h3></div><p>Run a time-dependent simulation from eight hours before sunrise through two and a half hours after it. The model computes both temperature and water mass. Surface A sees the open sky; B faces a wall. Test whether the warmer pane can remain wet while the colder pane is dry.</p><div class="question">Choose the post-sunrise intervention.</div><div class="choices" id="time-scenario"><button class="choice" data-value="sun" aria-pressed="true">Sun warms A</button><button class="choice" data-value="none" aria-pressed="false">No sunlight</button><button class="choice" data-value="reverse" aria-pressed="false">Sun warms B</button><button class="choice" data-value="breeze" aria-pressed="false">Sun + breeze on both</button></div><div class="question">Within 150 minutes after sunrise, will A ever be warmer than B while A has liquid water and B is dry?</div><div class="choices" id="time-pred"><button class="choice" data-value="yes" aria-pressed="false">Yes, briefly</button><button class="choice" data-value="no" aria-pressed="false">No</button></div><button class="action" id="time-run" disabled>Run the night</button><div id="time-result" class="result" hidden aria-live="polite"></div><details><summary>Numerical model and limitations</summary><p class="note">10-second forward steps; pane heat capacity 7,500 J m⁻² K⁻¹, emissivity 0.9, air at 7°C and RH 87%, sky ε = 0.72, exterior heat coefficient 6 W m⁻² K⁻¹ and cabin coupling 2 W m⁻² K⁻¹. Vapor flux ṁ = k[e<sub>air</sub> − e<sub>sat</sub>(T)]/(R<sub>v</sub>T), with the pressure difference converted to a vapor-density difference at the pane temperature and k ≈ h<sub>ext</sub>/(ρ<sub>air</sub>c<sub>p</sub>) and evaporation capped by available liquid. Absorbed solar heat ramps to 110 W/m² over 30 minutes in the selected pane; breeze increases external h to 20. The model treats each pane as one thermal mass, holds the weather fixed and omits drop runoff, nucleation delay and detailed solar optics.</p></details></div></section>
+<section id="applications">
+<h2>Where else does the sky set the temperature?</h2>
+<p class="lede">The same energy balance can freeze a leaf, cool a building or set a spacecraft’s operating temperature. In each case, ask which wavelengths escape, what the surface faces, and which heat inputs compete with radiation.</p>
+<div class="case-list">
+<article class="case">
+<div class="case-number"><strong>0°C</strong><small>Freezing point of bulk water</small></div>
+<div><h3>Frost, crop covers and radiation fog</h3><p>Grass, leaves and windshields can fall below freezing while a standard air thermometer stays above zero. Ice can deposit directly when a subfreezing surface drops below the frost point, or existing dew can freeze. Covers reduce a plant’s view of the sky and exchange radiation with it. They work best against radiative cooling on clear, calm nights. In radiation fog the ground cools a layer of air to saturation, so droplets grow in suspension.</p>
+<p class="case-source"><a href="https://www.weather.gov/media/tbw/Observer/winter2010.pdf#page=13">NWS on frost</a> · <a href="https://www.weather.gov/safety/fog-radiation">NWS on radiation fog</a> · <a href="https://extension.colostate.edu/resource/frost-protection-and-extending-the-growing-season/">Colorado State Extension on crop covers</a></p></div>
+</article>
+<article class="case">
+<div class="case-number"><strong>40.1 W/m²</strong><small>Measured cooling at air temperature</small></div>
+<div><h3>Cool roofs and daytime radiative cooling</h3><p>A conventional cool roof combines solar reflectance with high thermal emittance to reduce roof temperature and heat gain. A sub-ambient cooler must also keep absorbed sunlight below its net longwave cooling power. Raman and colleagues demonstrated 40.1 W/m² of net cooling at ambient temperature and a separate unloaded temperature depression of 4.9°C under direct sunlight. A device coupled to a building or water loop settles at an operating temperature set by the cooling load.</p>
+<p class="case-source"><a href="https://doi.org/10.1038/nature13883">Raman et al., Nature (2014)</a> · <a href="https://www.energy.gov/sites/default/files/2013/10/f3/coolroofguide.pdf">U.S. Department of Energy cool-roof guide</a></p></div>
+</article>
+</div>
+<figure class="lab science-figure">
+<div class="viz-heading"><div><h3>How much sunlight can a cooler afford to absorb?</h3><p>Hold the surface at air temperature. Give it 60 W/m² of net longwave cooling under a prescribed sky and 850 W/m² of incoming sunlight. Start with no useful heat load.</p></div></div>
+<div class="solar-bars" aria-hidden="true">
+<div><span>Longwave cooling</span><div class="flux-track"><div class="loss-bar"></div></div><strong>60 W/m²</strong></div>
+<div><span>Absorbed sunlight</span><div class="flux-track"><div id="sun-bar"></div></div><strong id="sun-absorbed">25.5 W/m²</strong></div>
+</div>
+<div class="range-row"><label for="solar-absorption">Solar absorptance <output id="solar-percent" for="solar-absorption">3.0%</output></label><input id="solar-absorption" type="range" min="0" max="20" step="0.1" value="3"></div>
+<p class="solar-balance" id="solar-net">34.5 W/m² of net cooling</p>
+<figcaption>At about 7.1% absorption the solar gain cancels all 60 W/m² of cooling. As the surface cools below the air, its emitted power falls and sensible heat leaks in. This budget holds the sky fixed and omits other loads.</figcaption>
+</figure>
+<div class="case-list">
+<article class="case">
+<div class="case-number"><strong>50 g/m²/h</strong><small>Reported peak condensation rate</small></div>
+<div><h3>Harvesting water from vapor</h3><p>A dew collector pairs a sky-facing radiator with a surface that drains droplets. Haechler and colleagues demonstrated passive operation through day and night, with dew mass flux reaching 50 g/m²/h under favorable conditions. At <var>L</var><sub>v</sub> ≈ 2.5 MJ/kg, sustaining that rate requires rejecting roughly <strong>35 W/m² of latent heat</strong>, plus sensible gains. A drier atmosphere can transmit infrared better while also lowering the dew point. Both effects matter when choosing a site.</p>
+<p class="case-source"><a href="https://doi.org/10.1126/sciadv.abf3978">Haechler et al., Science Advances (2021)</a></p></div>
+</article>
+<article class="case">
+<div class="case-number"><strong>50 mW/m²</strong><small>Measured electrical power density</small></div>
+<div><h3>Generating a trickle of electricity at night</h3><p>A photovoltaic panel can also serve as a sky-facing radiator. A thermoelectric generator between the cooled panel and the warmer surroundings uses the temperature difference. A rooftop prototype reported about 50 mW/m² of panel area. The small temperature difference across the generator limits the fraction of heat it can convert to work. At the demonstrated power density, generating one watt would take about 20 m² of panel area.</p>
+<p class="case-source"><a href="https://publishing.aip.org/publications/latest-content/solar-cell-keeps-working-long-after-sun-sets/">AIP on the Assawaworrarit, Omair and Fan experiment (2022)</a></p></div>
+</article>
+<article class="case">
+<div class="case-number"><strong>10.3 μm</strong><small>GOES clean infrared window</small></div>
+<div><h3>Looking back down from space</h3><p>In a window channel, GOES can see emission from the ground under clear skies or from the top of an optically thick cloud. A strongly absorbing band such as 6.2 μm instead emphasizes layers of the upper troposphere, with the weighting depending on humidity and temperature. This is the same wavelength-dependent transfer viewed from the opposite side of the atmosphere. At planetary scale, outgoing infrared and absorbed sunlight set Earth’s top-of-atmosphere energy balance.</p>
+<p class="case-source"><a href="https://www.noaa.gov/jetstream/goes_east">NOAA GOES infrared channels</a> · <a href="https://science.nasa.gov/ems/13_radiationbudget/">NASA’s Earth radiation budget</a></p></div>
+</article>
+<article class="case">
+<div class="case-number"><strong>Vacuum</strong><small>No external air convection</small></div>
+<div><h3>Rejecting heat from a spacecraft</h3><p>A spacecraft radiator faces deep space and is thermally coupled to equipment inside. Engineers select its area, orientation and coating to balance internal heat against emitted infrared, absorbed sunlight, reflected sunlight and radiation from a nearby planet. In vacuum the radiator emits directly to space across its thermal spectrum. Geometry and the distinction between solar absorptance and thermal emittance still matter.</p>
+<p class="case-source"><a href="https://www.nasa.gov/smallsat-institute/sst-soa/thermal-control/">NASA’s spacecraft thermal-control guide</a></p></div>
+</article>
+</div>
+</section>
+
+<section id="test"><h2>Take the model back outside.</h2><p class="lede">A convincing explanation should generate predictions that survive controlled tests. Select the evidence that would distinguish sky exposure from solar heating, interior moisture, or differences in the glass itself.</p>
+<div class="lab"><div class="lab-title"><span class="lab-tag">Investigation 4</span><h3>Choose the discriminating tests</h3></div><div class="checkbox-list" id="design-list"><label><input type="checkbox" value="dawn">Inspect both panes before sunrise, before direct solar warming.</label><label><input type="checkbox" value="wipe">Wipe a small patch on each side of the glass to identify whether moisture is inside or outside.</label><label><input type="checkbox" value="swap">Reverse the vehicle's orientation in the same parking location on a comparable night.</label><label><input type="checkbox" value="measure">Record surface temperature, nearby air temperature and humidity; compare against dew point.</label><label><input type="checkbox" value="sun">Photograph the panes only after sunlight has been shining on one side for an hour.</label><label><input type="checkbox" value="air">Measure only the ambient air temperature on both sides.</label><label><input type="checkbox" value="cloud">Repeat on a clear night and under low cloud, controlling local humidity and wind as well as possible.</label></div><p class="spaced"><button class="action" id="design-run">Evaluate experimental design</button></p><div id="design-result" class="result" hidden aria-live="polite"></div></div>
+<div class="panel spaced"><h3>How to interpret the evidence</h3><div class="table-wrap"><table><thead><tr><th>Hypothesis</th><th>Discriminating observation</th></tr></thead><tbody><tr><td>Radiative shielding</td><td>Before sunrise, the wetter pane follows exposed sky orientation when the physical panes are swapped under comparable weather.</td></tr><tr><td>Unequal glass properties</td><td>Condensation follows the same physical pane even after changing orientation. Check coatings, deposits and geometry.</td></tr><tr><td>Interior condensation</td><td>Water wipes away on the cabin surface; compare cabin humidity and inner surface temperature.</td></tr><tr><td>Post-sunrise evaporation</td><td>Pre-sunrise panes may be similar, then diverge after asymmetric solar heating.</td></tr></tbody></table></div><p class="note spaced">Use contact temperature probes or a properly calibrated infrared thermometer. Glass can reflect infrared from surrounding objects, so a raw IR thermometer reading can include radiation reflected by the glass. Avoid damaging windows and do not obstruct safe visibility.</p></div></section>
+<section id="sources"><h2>Sources and methodology</h2><p>The interactive models use idealized geometry, spectra, weather and heat transfer. Published measurements in the applications section are linked to their sources. The models use these references for the underlying physics.</p><ul class="source-list"><li><a href="https://www.weather.gov/source/zhu/ZHU_Training_Page/winds/nighttime_influences/Nighttime_Influences.htm">National Weather Service on nighttime temperatures</a>. Surface radiative cooling, clouds and humidity.</li><li><a href="https://handbook.ashrae.org/Handbooks/A15/SI/a15_ch35/a15_ch35_si.aspx">ASHRAE Handbook, Solar Energy Use — Nocturnal radiation</a>. Effective sky temperature and Stefan–Boltzmann flux.</li><li><a href="https://doi.org/10.1002/advs.201500360">Hossain &amp; Gu (2016), Radiative Cooling: Principles, Progress, and Potentials</a>. Infrared atmospheric window and selective emission.</li><li><a href="https://doi.org/10.1175/1520-0450(1996)035%3C0601:IMFAOS%3E2.0.CO;2">Alduchov &amp; Eskridge (1996), Improved Magnus Form Approximation of Saturation Vapor Pressure</a>. Dew point approximation.</li></ul></section>
+<footer class="footer">Night Sky Thermodynamics · Diagrams and interactive simulations are illustrative.</footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), SIGMA=5.670374419e-8, TA=280.15, K=273.15;
+const fmt=(x,n=1)=>Number(x).toFixed(n), c=x=>x-K, rad=(t,view,esky,eps=.9)=>eps*SIGMA*(t**4-(view*esky+1-view)*TA**4);
+function F(d,H){return .5*(1-H/Math.hypot(d,H))}
+function bisect(fn,lo=190,hi=340){for(let i=0;i<70;i++){const m=(hi+lo)/2;if(fn(m)>0)hi=m;else lo=m}return (hi+lo)/2}
+function dewpoint(t,rh){const a=17.625,b=243.04,g=Math.log(rh)+a*t/(b+t);return b*g/(a-g)}
+function satPressure(t){return 610.94*Math.exp(17.625*c(t)/(243.04+c(t)))}
+function choiceGroup(id,value,onChange){const el=$(id);let selected=value;const bs=[...el.querySelectorAll('button')];function select(v){selected=v;bs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===v)));onChange?.(v)}bs.forEach(b=>b.addEventListener('click',()=>select(b.dataset.value)));return {get:()=>selected,select}}
+function feedback(correct,yes,no){return '<div class="feedback '+(correct?'good':'bad')+'"><strong>'+(correct?'Prediction supported.':'Prediction not supported.')+'</strong> '+(correct?yes:no)+'</div>'}
+function metric(label,value,cls='',detail=''){return '<div class="metric"><small>'+label+'</small><strong class="'+cls+'">'+value+'</strong>'+(detail?'<small>'+detail+'</small>':'')+'</div>'}
+function legend(items){return '<div class="legend">'+items.map(i=>'<span><i class="swatch" style="--c:'+i[1]+'"></i>'+i[0]+'</span>').join('')+'</div>'}
+function chart(title,series,{xmin,xmax,ymin,ymax,xlabel,ylabel,xticks,yticks,lines=[]}){
+const W=720,H=290,L=63,R=18,T=25,B=48,px=x=>L+(x-xmin)/(xmax-xmin)*(W-L-R),py=y=>H-B-(y-ymin)/(ymax-ymin)*(H-T-B);
+let s='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+title+'"><title>'+title+'</title>';
+yticks.forEach(v=>{s+='<path class="grid" d="M'+L+' '+py(v)+'H'+(W-R)+'"/><text x="'+(L-8)+'" y="'+(py(v)+4)+'" text-anchor="end">'+fmt(v,Number.isInteger(v)?0:1)+'</text>'});
+xticks.forEach(v=>{s+='<path class="grid" d="M'+px(v)+' '+T+'V'+(H-B)+'"/><text x="'+px(v)+'" y="'+(H-B+20)+'" text-anchor="middle">'+fmt(v,Number.isInteger(v)?0:1)+'</text>'});
+s+='<path class="axis" fill="none" d="M'+L+' '+T+'V'+(H-B)+'H'+(W-R)+'"/><text x="'+(W/2)+'" y="'+(H-7)+'" text-anchor="middle">'+xlabel+'</text><text x="'+L+'" y="15">'+ylabel+'</text>';
+lines.forEach(l=>{if(l.x!==undefined){s+='<path d="M'+px(l.x)+' '+T+'V'+(H-B)+'" stroke="'+l.color+'" stroke-dasharray="5 5"/><text x="'+(px(l.x)+5)+'" y="'+(T+12)+'" fill="'+l.color+'">'+l.label+'</text>'}else{s+='<path d="M'+L+' '+py(l.y)+'H'+(W-R)+'" stroke="'+l.color+'" stroke-dasharray="5 5"/><text x="'+(W-R-4)+'" y="'+(py(l.y)-5)+'" text-anchor="end">'+l.label+'</text>'}});
+series.forEach(o=>{let pts=o.data.map(p=>px(p[0]).toFixed(2)+','+py(p[1]).toFixed(2)).join(' ');s+='<polyline points="'+pts+'" stroke="'+o.color+'" stroke-width="3" fill="none" stroke-linejoin="round" '+(o.dash?'stroke-dasharray="6 4"':'')+'/>'});return s+'</svg>'}
+function planck(l,t){const h=6.62607015e-34,cl=299792458,k=1.380649e-23,m=l*1e-6;return Math.PI*2*h*cl*cl/(m**5*Math.expm1(h*cl/(m*k*t)))*1e-6}
+function band(t){let w=0;for(let l=8.025;l<13;l+=.05)w+=planck(l,t)*.05;return [w,SIGMA*t**4-w]}
+function specFlux(t,trans,material){const [win,other]=band(t),[aw,ao]=band(TA),e2=material==='gray'?.9:.05;return [.9*(win-(1-trans)*aw),e2*(other-ao)]}
+const spw=choiceGroup('spec-weather','clear',()=>invalidate('spec',spp)),spp=choiceGroup('spec-pred',null,()=>{$('spec-run').disabled=false;$('spec-result').hidden=true});
+function invalidate(prefix,pred){pred.select(null);$(prefix+'-run').disabled=true;$(prefix+'-result').hidden=true}
+$('spec-run').addEventListener('click',()=>{const trans={clear:.8,humid:.35,cloud:0}[spw.get()],vals=['gray','selective'].map(m=>({m,t:bisect(t=>specFlux(t,trans,m).reduce((a,b)=>a+b,0)+6*(t-TA))}));let g=vals[0],s=vals[1];let winner=Math.abs(g.t-s.t)<.05?'same':g.t<s.t?'gray':'selective';const r=$('spec-result');let series=vals.map((v,i)=>({color:i?'#75d5f0':'#ffbc70',data:Array.from({length:41},(_,j)=>{let t=TA-16+j*.4;return [c(t),specFlux(t,trans,v.m).reduce((a,b)=>a+b,0)+6*(t-TA)]})}));r.innerHTML=feedback(spp.get()===winner,'The result agrees with your hypothesis.','Consider the sign of heat exchange outside the transparent band.')+'<div class="metrics">'+metric('Gray equilibrium',fmt(c(g.t))+'°C','','Broadband emissivity 0.9')+metric('Selective equilibrium',fmt(c(s.t))+'°C','','Low out-of-window emissivity')+'</div>'+chart('Net heat loss versus surface temperature for both emitters',series,{xmin:-9,xmax:7,ymin:-190,ymax:130,xlabel:'Surface temperature (°C)',ylabel:'Net outward heat flux (W/m²)',xticks:[-9,-5,-1,3,7],yticks:[-150,-100,-50,0,50,100],lines:[{y:0,color:'#8cdeab',label:'Equilibrium'}]})+legend([['Gray emitter','#ffbc70'],['Selective emitter','#75d5f0']])+'<p>'+ (winner==='same'?'An opaque isothermal sky returns as much radiant energy as either surface emits at ambient temperature. No sub-ambient equilibrium is possible in this idealized case.':'At ambient temperature both surfaces lose the same window-band energy. Once they cool, the opaque atmospheric bands transfer heat back into them. The selective emitter largely suppresses this unwanted heat gain and can equilibrate at a lower temperature.')+'</p><div class="table-wrap"><table><thead><tr><th>At each equilibrium</th><th>Window-band loss</th><th>Other-band net loss</th><th>Convective heat gain</th></tr></thead><tbody>'+vals.map(v=>{const f=specFlux(v.t,trans,v.m);return '<tr><td>'+v.m+'</td><td>'+fmt(f[0])+'</td><td>'+fmt(f[1])+'</td><td>'+fmt(6*(TA-v.t))+'</td></tr>'}).join('')+'</tbody></table></div><p class="note">Fluxes in W/m²; negative radiative loss means a net gain. The sum of both radiative losses equals convective gain at equilibrium.</p>';r.hidden=false});
+const scenarios={
+base:{label:'Clear sky; RH 87%; h = 8 W/m²K. A faces open sky; B faces a wall 0.8 m away with top 2 m above pane center.',es:.72,rh:.87,h:8,fa:.5,fb:F(.8,2),reason:'Greater sky exposure produces net radiative loss on A; the wall supplies downward longwave radiation to B.'},
+cloud:{label:'Only sky emissivity changes: from 0.72 to 0.98. Other baseline properties are unchanged.',es:.98,rh:.87,h:8,fa:.5,fb:F(.8,2),reason:'A nearly opaque warm sky increases incoming longwave radiation; both panes stay close to ambient temperature.'},
+wind:{label:'Only sensible heat transfer increases: h = 35 W/m²K. Sky and humidity remain at baseline.',es:.72,rh:.87,h:35,fa:.5,fb:F(.8,2),reason:'The air replenishes radiative energy faster, reducing sub-ambient cooling.'},
+humid:{label:'Only relative humidity increases to 99%. The sky emissivity is held fixed to isolate the dew-point effect.',es:.72,rh:.99,h:8,fa:.5,fb:F(.8,2),reason:'A higher vapor pressure moves the dew point upward toward air temperature; even modest cooling may cause condensation.'},
+distance:{label:'Only wall distance increases to 12 m; the height above pane center remains 2 m.',es:.72,rh:.87,h:8,fa:.5,fb:F(12,2),reason:'The distant wall blocks less of the sky. The original sheltered pane approaches the open pane’s radiative environment.'},
+swap:{label:'Swap the physical panes’ exposure. A now faces the nearby wall; B faces open sky.',es:.72,rh:.87,h:8,fa:F(.8,2),fb:.5,reason:'The predicted condensation follows sky exposure, not a particular pane.'}};
+function scenarioResult(o){let dp=dewpoint(c(TA),o.rh),t=[o.fa,o.fb].map(f=>c(bisect(t=>rad(t,f,o.es)+o.h*(t-TA))));let wet=t.map(v=>v<dp),out=wet[0]?(wet[1]?'both':'A'):(wet[1]?'B':'none');return {dp,t,wet,out}}
+const dw=choiceGroup('dew-scenario','base',v=>{$('scenario-desc').textContent=scenarios[v].label;invalidate('dew',dpred)}),dpred=choiceGroup('dew-pred',null,()=>{$('dew-run').disabled=false;$('dew-result').hidden=true});
+$('scenario-desc').textContent=scenarios.base.label;
+$('dew-run').addEventListener('click',()=>{let o=scenarios[dw.get()],v=scenarioResult(o),r=$('dew-result');r.innerHTML=feedback(v.out===dpred.get(),'Your predicted threshold crossing agrees with the model.','The dry equilibrium must be compared with the dew point, rather than air temperature alone.')+'<div class="metrics">'+metric('Dew point',fmt(v.dp)+'°C')+metric('Pane A',fmt(v.t[0])+'°C',v.wet[0]?'wet':'dry','Sky view '+fmt(o.fa*100,1)+'% · '+(v.wet[0]?'Dew onset':'Dry'))+metric('Pane B',fmt(v.t[1])+'°C',v.wet[1]?'wet':'dry','Sky view '+fmt(o.fb*100,1)+'% · '+(v.wet[1]?'Dew onset':'Dry'))+'</div><p>'+o.reason+'</p><h3>Compare controlled interventions</h3><div class="table-wrap"><table><thead><tr><th>Case</th><th>Pane A</th><th>Pane B</th><th>Dew onset</th></tr></thead><tbody>'+Object.entries(scenarios).map(([key,x])=>{let z=scenarioResult(x);return '<tr><td>'+({base:'Baseline',cloud:'Low cloud',wind:'Wind',humid:'High RH',distance:'Wall far',swap:'Swap panes'}[key])+(key===dw.get()?' (selected)':'')+'</td><td>'+fmt(z.t[0])+'°C</td><td>'+fmt(z.t[1])+'°C</td><td>'+({A:'A only',B:'B only',both:'Both',none:'Neither'}[z.out])+'</td></tr>'}).join('')+'</tbody></table></div><p class="note">These are dry-equilibrium temperatures. Once condensation starts, latent heat release raises the temperature above the dry prediction.</p>';r.hidden=false});
+function simulate(mode){const dt=10,C=7500,L=2.5e6,rhoAir=1.25,cp=1005,rv=461.5,rh=.87,pa=rh*satPressure(TA),panes=[{t:TA,m:0,f:.5},{t:TA,m:0,f:F(.8,2)}],out=[];for(let sec=-8*3600;sec<=9000;sec+=dt){if(sec%60===0)out.push({min:sec/60,t:panes.map(p=>c(p.t)),m:panes.map(p=>1000*p.m)});panes.forEach((p,i)=>{let ext=sec>=0&&mode==='breeze'?20:6,qSun=sec>=0&&((mode==='sun'&&i===0)||(mode==='reverse'&&i===1)||(mode==='breeze'&&i===0))?110*Math.min(1,sec/1800):0;let mdot=ext/(rhoAir*cp)*(pa-satPressure(p.t))/(rv*p.t);mdot=Math.max(mdot,-p.m/dt);p.t+=dt/C*((ext+2)*(TA-p.t)-rad(p.t,p.f,.72)+qSun+L*mdot);p.m=Math.max(0,p.m+dt*mdot)})}return out}
+const tw=choiceGroup('time-scenario','sun',()=>invalidate('time',tp)),tp=choiceGroup('time-pred',null,()=>{$('time-run').disabled=false;$('time-result').hidden=true});
+$('time-run').addEventListener('click',()=>{const data=simulate(tw.get()),dawn=data.find(p=>p.min===0),after=data.filter(p=>p.min>=0),cross=after.find(p=>p.t[0]>p.t[1]+.05&&p.m[0]>.1&&p.m[1]<=.1),dry=after.find(p=>p.m[0]<=.1),dp=dewpoint(c(TA),.87),above=after.find(p=>p.t[0]>dp),r=$('time-result');let ts=[{color:'#75d5f0',data:data.map(p=>[p.min,p.t[0]])},{color:'#ffbc70',data:data.map(p=>[p.min,p.t[1]])}],ms=[{color:'#75d5f0',data:data.map(p=>[p.min,p.m[0]])},{color:'#ffbc70',data:data.map(p=>[p.min,p.m[1]])}];let maxT=Math.max(10,Math.ceil(Math.max(...data.flatMap(p=>p.t))/5)*5),minT=Math.floor(Math.min(...data.flatMap(p=>p.t))/2)*2,maxM=Math.max(10,Math.ceil(Math.max(...data.flatMap(p=>p.m))/10)*10);let ticks=[-480,-360,-240,-120,0,60,150],ty=Array.from({length:Math.floor((maxT-minT)/2)+1},(_,i)=>minT+2*i),my=[0,maxM/4,maxM/2,3*maxM/4,maxM];r.innerHTML=feedback(tp.get()===(cross?'yes':'no'),'Your prediction matches the simulated trajectory.','Temperature and accumulated water must both be tracked to answer this question.')+'<div class="metrics">'+metric('Dew on A at dawn',fmt(dawn.m[0])+' g/m²')+metric('A above dew point',above?above.min+' min':'Not reached')+metric('A effectively dry',dry?dry.min+' min':'Not within run')+metric('Warmer & wet A',cross?cross.min+' min':'Not observed',cross?'wet':'')+'</div><h3>From evening to dawn: temperature</h3>'+chart('Simulated pane temperatures over the night and morning',ts,{xmin:-480,xmax:150,ymin:minT,ymax:maxT,xlabel:'Minutes relative to sunrise',ylabel:'Temperature (°C)',xticks:ticks,yticks:ty,lines:[{x:0,color:'#d7e3ea',label:'Sunrise'},{y:dp,color:'#8cdeab',label:'Dew point'}]})+'<h3>Accumulated liquid water</h3>'+chart('Simulated liquid water per square metre over time',ms,{xmin:-480,xmax:150,ymin:0,ymax:maxM,xlabel:'Minutes relative to sunrise',ylabel:'Water mass (g/m²)',xticks:ticks,yticks:my,lines:[{x:0,color:'#d7e3ea',label:'Sunrise'}]})+legend([['A · exposed','#75d5f0'],['B · sheltered','#ffbc70']])+'<p>'+(cross?'At minute '+cross.min+', A is '+fmt(cross.t[0])+'°C versus B at '+fmt(cross.t[1])+'°C, but still holds '+fmt(cross.m[0])+' g/m² of liquid. It is warmer, yet visibly wet.':'In this intervention the required simultaneous temperature and water-inventory conditions are not met. Try directing sunlight onto A to test whether thermal history creates the paradox.')+'</p><p class="note">“Dry” is a numerical threshold of 0.1 g/m²; the temperature contrast criterion is 0.05°C. All temperatures and water masses in this plot come from the model.</p>';r.hidden=false});
+const helpful={dawn:'Separates overnight cooling from solar evaporation.',wipe:'Identifies which air mass sets the relevant dew point.',swap:'Changes the environment while retaining the physical glass.',measure:'Directly tests the surface-temperature threshold.',cloud:'Tests whether downwelling longwave radiation matters.'},weak={sun:'Cannot isolate nighttime cooling from daytime heating.',air:'Does not measure the surface temperature or relevant dew point.'};
+$('design-run').addEventListener('click',()=>{let selected=[...$('design-list').querySelectorAll('input:checked')].map(x=>x.value),score=selected.filter(x=>x in helpful).length,extra=selected.filter(x=>x in weak).length;let r=$('design-result');r.innerHTML='<div class="feedback '+(score===5&&!extra?'good':'')+'"><strong>'+score+' of 5 discriminating tests selected.</strong> '+(extra?extra+' selected test(s) are insufficient on their own.':score===5?'Excellent controlled design.':'Look for observations that independently discriminate between competing hypotheses.')+'</div><div class="table-wrap"><table><thead><tr><th>Test</th><th>Scientific value</th></tr></thead><tbody>'+[...$('design-list').querySelectorAll('input')].map(x=>'<tr><td>'+(x.checked?'Selected: ':'Not selected: ')+x.parentElement.textContent.trim()+'</td><td>'+(helpful[x.value]||weak[x.value])+'</td></tr>').join('')+'</tbody></table></div>';r.hidden=false});
+
+function slantTransmission(zenithTransmission, degrees) {
+  return zenithTransmission ** (1 / Math.cos(degrees * Math.PI / 180));
+}
+
+function wallBalance(distance) {
+  const base = scenarios.base;
+  const view = F(distance, 2);
+  const dew = dewpoint(c(TA), base.rh) + K;
+  const loss = temperature => rad(temperature, view, base.es) + base.h * (temperature - TA);
+  return { view, equilibrium: c(bisect(loss)), margin: loss(dew) };
+}
+
+function daylightCooling(percentage) {
+  const absorbed = 850 * percentage / 100;
+  return { absorbed, net: 60 - absorbed };
+}
+
+function setupVisualizations() {
+  const ice = '#83def4', warm = '#ffc08b', green = '#9bddac', ink = '#f3f6f3';
+  const muted = '#adbfd1', line = '#2d4056';
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const signed = value => (value > 0 ? '+' : value < 0 ? '−' : '') + fmt(Math.abs(value));
+  const setText = (id, value) => { $(id).textContent = value; };
+
+  function canvasFrame(canvas) {
+    const { width, height } = canvas.getBoundingClientRect();
+    const resolution = window.devicePixelRatio || 1;
+    const pixelWidth = Math.round(width * resolution);
+    const pixelHeight = Math.round(height * resolution);
+    if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
+      canvas.width = pixelWidth;
+      canvas.height = pixelHeight;
+    }
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(resolution, 0, 0, resolution, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+    ctx.font = '12px system-ui, sans-serif';
+    return { ctx, width, height };
+  }
+
+  function drawLine(ctx, points, color, weight = 1, dash = []) {
+    ctx.beginPath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = weight;
+    ctx.setLineDash(dash);
+    points.forEach(([x, y], index) => index ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  function textAt(ctx, label, x, y, color = muted, align = 'left') {
+    ctx.fillStyle = color;
+    ctx.textAlign = align;
+    ctx.fillText(label, x, y);
+  }
+
+  function axes({ ctx, width, height }, { xmin, xmax, ymin, ymax, xticks, yticks, caption }) {
+    const left = 38, right = width - 23, top = 25, bottom = height - 31;
+    const x = val => left + (right - left) * (val - xmin) / (xmax - xmin);
+    const y = val => bottom - (bottom - top) * (val - ymin) / (ymax - ymin);
+    yticks.forEach(tick => {
+      drawLine(ctx, [[left, y(tick)], [right, y(tick)]], line);
+      textAt(ctx, tick, left - 8, y(tick) + 4, muted, 'right');
+    });
+    xticks.forEach(([value, label]) => {
+      drawLine(ctx, [[x(value), top], [x(value), bottom]], line);
+      textAt(ctx, label, x(value), bottom + 19, muted, 'center');
+    });
+    textAt(ctx, caption, left, 14);
+    return { x, y, top, bottom, left, right };
+  }
+
+  const spectrum = $('spectrum-canvas');
+  const zenithByWeather = { clear: 0.8, humid: 0.35, cloud: 0 };
+  let currentTransmission = zenithByWeather.clear;
+  let spectrumFrame = 0;
+  const weather = choiceGroup('view-weather', 'clear', refreshSpectrum);
+  const angle = $('sky-angle');
+
+  function drawSpectrum() {
+    const plot = canvasFrame(spectrum);
+    const { ctx, width } = plot;
+    const { x, y, top, bottom } = axes(plot, {
+      xmin: 4, xmax: 24, ymin: 0, ymax: 8,
+      xticks: (width < 460 ? [4, 8, 13, 18, 24] : [4, 6, 8, 10, 13, 16, 20, 24])
+        .map(value => [value, value === 24 ? '24 μm' : value]),
+      yticks: [0, 2, 4, 6, 8], caption: 'Spectral radiance (W m⁻² sr⁻¹ μm⁻¹)'
+    });
+    ctx.fillStyle = '#21435999';
+    ctx.fillRect(x(8), top, x(13) - x(8), bottom - top);
+    const blackbody = lambda => planck(lambda, TA) / Math.PI;
+    const segment = (start, end, fraction) => Array.from({ length: 71 }, (_, index) => {
+      const lambda = start + (end - start) * index / 70;
+      return [x(lambda), y(blackbody(lambda) * fraction)];
+    });
+    drawLine(ctx, segment(4, 24, 1), ice, 3);
+    const sky = segment(4, 8, 1)
+      .concat(segment(8, 13, 1 - currentTransmission), segment(13, 24, 1));
+    drawLine(ctx, sky, warm, 2, [5, 5]);
+  }
+
+  function refreshSpectrum() {
+    const degrees = Number(angle.value);
+    const selected = weather.get();
+    const target = slantTransmission(zenithByWeather[selected], degrees);
+    const opacity = (1 - target) * 100;
+    setText('sky-angle-value', degrees + '°');
+    setText('spectrum-caption', selected === 'cloud'
+      ? 'An opaque sky at air temperature fills in the window. In this limit the two curves coincide and the longwave exchange balances at 7°C.'
+      : 'Along this sightline, the model sky emits ' + fmt(opacity, Number.isInteger(opacity) ? 0 : 1) +
+        '% of the 7°C blackbody radiance inside the window. The stepped edges represent a simplified two-band atmosphere.');
+    spectrum.setAttribute('aria-label', 'Thermal spectrum at ' + degrees + '° from overhead. The model sky emits ' +
+      fmt(opacity, Number.isInteger(opacity) ? 0 : 1) + '% of blackbody radiance in the window and 100% outside it.');
+    cancelAnimationFrame(spectrumFrame);
+    if (reducedMotion.matches) {
+      currentTransmission = target;
+      drawSpectrum();
+      return;
+    }
+    const started = performance.now();
+    const from = currentTransmission;
+    function step(now) {
+      const fraction = Math.min(1, (now - started) / 300);
+      currentTransmission = from + fraction * (target - from);
+      drawSpectrum();
+      if (fraction < 1) spectrumFrame = requestAnimationFrame(step);
+    }
+    spectrumFrame = requestAnimationFrame(step);
+  }
+
+  const distanceInput = $('wall-distance');
+  const wall = $('wall-canvas');
+  function drawWall() {
+    const distance = Number(distanceInput.value);
+    const { ctx, width, height } = canvasFrame(wall);
+    const unit = Math.min((width - 85) / 12, (height - 34) / 5);
+    const paneX = 38, paneY = height * .63, ground = height - 32;
+    const wallX = paneX + distance * unit, wallTop = paneY - 2 * unit;
+
+    ctx.fillStyle = '#0a1624';
+    ctx.fillRect(0, 0, width, height);
+    const angleAboveHorizon = Math.atan2(2, distance);
+    const sightRadius = Math.min(width - paneX - 9, paneY - 12);
+    ctx.beginPath();
+    ctx.moveTo(paneX, paneY);
+    ctx.arc(paneX, paneY, sightRadius, -Math.PI / 2, -angleAboveHorizon);
+    ctx.closePath();
+    ctx.fillStyle = '#20475f';
+    ctx.fill();
+    drawLine(ctx, [[paneX, paneY], [wallX, wallTop]], ice, 1.4, [4, 4]);
+    drawLine(ctx, [[paneX, paneY], [width - 13, paneY]], line, 1, [4, 5]);
+    drawLine(ctx, [[13, ground], [width - 13, ground]], muted);
+    ctx.fillStyle = warm;
+    ctx.fillRect(wallX, wallTop, 10, ground - wallTop);
+    drawLine(ctx, [[paneX, paneY - 16], [paneX, paneY + 16]], ice, 4);
+    textAt(ctx, 'B', paneX - 13, paneY + 4, ink, 'center');
+    textAt(ctx, 'Wall top · 2 m above B', Math.min(width - 12, Math.max(140, wallX + 84)), wallTop - 9, ink, 'right');
+    textAt(ctx, 'Open sightlines', paneX + 10, 18, ice);
+    textAt(ctx, 'Side view', width - 13, height - 10, muted, 'right');
+  }
+
+  function updateWall() {
+    const distance = Number(distanceInput.value);
+    const { view, equilibrium, margin } = wallBalance(distance);
+    setText('wall-distance-value', fmt(distance) + ' m');
+    setText('wall-factor', fmt(view * 100) + '%');
+    $('wall-meter').style.width = view * 200 + '%';
+    setText('wall-temp', fmt(equilibrium, 2) + '°C');
+    setText('wall-outcome', margin > 0 ? 'Below dew point · dew onset' : 'At or above dew point · stays dry');
+    setText('wall-margin', signed(margin) + ' W/m²');
+    setText('wall-margin-note', margin > 0 ? 'B can cool through the threshold' : 'B cannot cool through the threshold');
+    wall.setAttribute('aria-label', 'Pane B faces a wall ' + fmt(distance) + ' m away, reducing its sky view factor to ' +
+      fmt(view * 100) + '%. The wall top is 2 m above pane center.');
+    drawWall();
+  }
+
+  const time = $('replay-time'), replay = $('replay-chart'), replayMass = $('replay-mass'), button = $('replay-play');
+  const playback = simulate('sun');
+  const dew = dewpoint(c(TA), scenarios.base.rh);
+  const warmer = playback.find(p => p.min >= 0 && p.t[0] > p.t[1] + .05 && p.m[0] > .1 && p.m[1] <= .1);
+  const dry = playback.find(p => p.min >= 0 && p.m[0] <= .1);
+  const replayPanes = [...$('replay-scene').querySelectorAll('.replay-pane')];
+  const maximumWater = playback.find(p => p.min === 0).m[0];
+  const replayMaximumTemperature = Math.ceil(Math.max(...playback.map(p => p.t[0])) / 5) * 5;
+  const replayMaximumWater = Math.ceil(Math.max(...playback.map(p => p.m[0])) / 20) * 20;
+  let playbackFrame = 0;
+
+  function drawReplay(canvas, measure) {
+    const isMass = measure === 'm';
+    const plot = canvasFrame(canvas);
+    const maximum = isMass ? replayMaximumWater : replayMaximumTemperature;
+    const tickStep = isMass ? 20 : 5;
+    const { ctx, width } = plot;
+    const { x, y, top, bottom, left, right } = axes(plot, {
+      xmin: -480, xmax: 150, ymin: 0, ymax: maximum,
+      xticks: (width < 460
+        ? [[-480, '−8 h'], [-240, '−4 h'], [0, 'Sunrise'], [150, '+2.5 h']]
+        : [[-480, '−8 h'], [-360, '−6 h'], [-240, '−4 h'], [-120, '−2 h'], [0, 'Sunrise'], [150, '+2.5 h']]),
+      yticks: Array.from({ length: maximum / tickStep + 1 }, (_, index) => index * tickStep),
+      caption: isMass ? 'Liquid water (g/m²)' : 'Pane temperature (°C)'
+    });
+    if (!isMass) drawLine(ctx, [[left, y(dew)], [right, y(dew)]], green, 1.5, [5, 4]);
+    [ice, warm].forEach((color, index) => drawLine(ctx, playback.map(p => [x(p.min), y(p[measure][index])]), color, 2));
+    const sample = playback[Number(time.value) + 480];
+    drawLine(ctx, [[x(sample.min), top], [x(sample.min), bottom]], ink, 1);
+    [ice, warm].forEach((color, index) => {
+      ctx.beginPath();
+      ctx.fillStyle = color;
+      ctx.arc(x(sample.min), y(sample[measure][index]), 4, 0, 2 * Math.PI);
+      ctx.fill();
+    });
+  }
+
+  function updateReplay() {
+    const min = Number(time.value);
+    const sample = playback[min + 480];
+    const timestamp = min === 0 ? 'Sunrise' : Math.abs(min) + ' min ' + (min < 0 ? 'before' : 'after') + ' sunrise';
+    time.setAttribute('aria-valuetext', timestamp);
+    setText('replay-clock', timestamp);
+    ['a', 'b'].forEach((name, index) => {
+      const mass = sample.m[index];
+      const fraction = Math.min(1, mass / maximumWater);
+      replayPanes[index].style.setProperty('--wet', Math.sqrt(fraction));
+      replayPanes[index].style.setProperty('--drop-size', .55 + .65 * fraction);
+      setText('replay-' + name + '-temp', fmt(sample.t[index]) + '°C');
+      setText('replay-' + name + '-water', fmt(mass) + ' g/m² liquid on ' + name.toUpperCase());
+    });
+    $('replay-scene').style.setProperty('--day', Math.min(1, Math.max(0, min / 30)));
+    let caption = 'Both panes start dry. A cools faster because it sees more sky.';
+    if (sample.m[0] > .1 && sample.t[0] <= dew) caption = 'A is below the dew point and accumulating liquid water.';
+    if (sample.m[0] > .1 && sample.t[0] > dew) {
+      caption = sample.t[0] > sample.t[1] + .05
+        ? 'A is warmer than B and still wet. The remaining film is evaporating.'
+        : 'A has warmed above the dew point. Evaporation has begun, but liquid remains.';
+    }
+    if (min > 0 && sample.m[0] <= .1) caption = 'A’s film has almost completely evaporated. The model counts less than 0.1 g/m² as effectively dry.';
+    setText('replay-caption', caption);
+    drawReplay(replay, 't');
+    drawReplay(replayMass, 'm');
+  }
+
+  function stopPlayback() {
+    cancelAnimationFrame(playbackFrame);
+    playbackFrame = 0;
+    button.textContent = reducedMotion.matches ? 'Next event' : Number(time.value) === -480 ? 'Play the night' : 'Play from here';
+  }
+
+  function jumpTo(minute) {
+    time.value = minute;
+    updateReplay();
+    stopPlayback();
+  }
+
+  button.addEventListener('click', () => {
+    if (playbackFrame) {
+      stopPlayback();
+      return;
+    }
+    const start = Number(time.value) === 150 ? -480 : Number(time.value);
+    if (reducedMotion.matches) {
+      const next = [-480, 0, warmer?.min, dry?.min, 150].find(minute => minute > start);
+      jumpTo(next ?? 150);
+      button.textContent = 'Next event';
+      return;
+    }
+    const started = performance.now();
+    // Spend as much screen time on the changing sunrise as on the entire night.
+    const beforeDawn = Math.max(0, -start) / 75;
+    const dawnStart = Math.max(0, start);
+    button.textContent = 'Pause';
+    function step(now) {
+      const elapsed = (now - started) / 1000;
+      const minute = elapsed < beforeDawn ? start + 75 * elapsed : dawnStart + 20 * (elapsed - beforeDawn);
+      const next = Math.min(150, Math.floor(minute));
+      if (Number(time.value) !== next) {
+        time.value = next;
+        updateReplay();
+      }
+      if (next < 150) playbackFrame = requestAnimationFrame(step);
+      else {
+        stopPlayback();
+        button.textContent = 'Replay the night';
+      }
+    }
+    playbackFrame = requestAnimationFrame(step);
+  });
+  time.addEventListener('input', () => {
+    stopPlayback();
+    updateReplay();
+  });
+  $('replay').querySelectorAll('[data-replay]').forEach(control => {
+    const minute = { sunrise: 0, warmer: warmer?.min, dry: dry?.min }[control.dataset.replay];
+    control.disabled = minute === undefined;
+    control.addEventListener('click', () => jumpTo(minute));
+  });
+  if (reducedMotion.matches) button.textContent = 'Next event';
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && playbackFrame) stopPlayback();
+  });
+  reducedMotion.addEventListener('change', () => {
+    stopPlayback();
+    if (reducedMotion.matches) button.textContent = 'Next event';
+  });
+
+  function updateSolar() {
+    const percentage = Number($('solar-absorption').value);
+    const { absorbed, net } = daylightCooling(percentage);
+    setText('solar-percent', fmt(percentage) + '%');
+    setText('sun-absorbed', fmt(absorbed) + ' W/m²');
+    $('sun-bar').style.width = absorbed / 170 * 100 + '%';
+    const outcome = net >= 0 ? ' of net cooling' : ' of net heating';
+    setText('solar-net', fmt(Math.abs(net)) + ' W/m²' + outcome);
+    $('solar-net').style.color = net >= 0 ? ice : warm;
+  }
+
+  angle.addEventListener('input', refreshSpectrum);
+  distanceInput.addEventListener('input', updateWall);
+  $('solar-absorption').addEventListener('input', updateSolar);
+  refreshSpectrum();
+  updateWall();
+  updateReplay();
+  updateSolar();
+  const drawByCanvas = new Map([
+    [spectrum, drawSpectrum], [wall, drawWall],
+    [replay, () => drawReplay(replay, 't')], [replayMass, () => drawReplay(replayMass, 'm')]
+  ]);
+  const observer = new ResizeObserver(entries => entries.forEach(({ target }) => drawByCanvas.get(target)()));
+  drawByCanvas.forEach((_, canvas) => observer.observe(canvas));
+}
+
+if (typeof window !== 'undefined') setupVisualizations();
+
+</script></body></html>
