@@ -185,10 +185,51 @@ section {padding:50px 0}
 #air-reading {font-size:.95rem;margin:0;color:#d0dce7}
 #spectrum-canvas {margin-top:12px}
 @media(max-width:570px){.path-pair{grid-template-columns:1fr;gap:10px}}
+
+#exchange {scroll-margin-top:96px}
+.exchange-tools,.exchange-time,.exchange-legend,.thermal-ticks {display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
+.exchange-tools .choices {margin:0}
+#exchange-canvas {margin:15px auto 0;aspect-ratio:900/356;border-radius:9px;background:#071b31}
+#exchange button {font-size:.9rem;padding:9px 13px;min-height:42px}
+.exchange-legend {margin:12px 0;justify-content:center;gap:5px 19px;color:#d1deeb;font-size:.85rem}
+.exchange-legend span:before {content:'';display:inline-block;width:13px;height:4px;vertical-align:middle;background:var(--ray);margin-right:6px}
+#exchange-summary {gap:12px;margin:15px 0;text-align:center;font-variant-numeric:tabular-nums}
+#exchange-summary div {background:#081625;padding:10px 5px;border-radius:7px}
+#exchange-summary strong,#exchange-summary small {display:block}
+#exchange-summary strong {font-size:1.18rem}
+#exchange-summary small {color:var(--muted)}
+.exchange-time {font-size:.94rem}
+#exchange-clock {font-variant-numeric:tabular-nums}
+#exchange-minute {width:100%;margin:3px 0;min-height:35px;cursor:pointer;accent-color:var(--ice);touch-action:pan-y}
+#exchange-stages {margin:0 0 16px}
+#exchange-why {min-height:3.3em;font-size:1rem}
+.ledger {font-variant-numeric:tabular-nums}
+.ledger :is(th,td) {width:30%;text-align:center;vertical-align:middle}
+.ledger :is(th,td):nth-child(2) {width:40%}
+.ledger tr:nth-child(4) td,.ledger tr:last-child td {background:#1d3445;font-weight:650}
+.ledger td[data-sign="gain"] {color:#9ceabd}
+.ledger td[data-sign="loss"] {color:#ffb58c}
+.thermometer {height:8px;margin-top:15px;background:linear-gradient(90deg,#251571,#2768b8,#0fb6cb,#ff9648,#fff49e)}
+.thermal-ticks {font-size:.82rem}
+#thermal-key p {margin:4px 0}
+@media(max-width:600px) {
+  #exchange-canvas {aspect-ratio:900/465}
+  #exchange button {font-size:.82rem;padding:7px 10px}
+  .exchange-tools .choices {flex:1;display:grid;grid-template-columns:1fr 1fr;min-width:245px}
+  .exchange-tools button {text-align:center}
+  .exchange-legend {display:grid;grid-template-columns:1fr 1.14fr;gap:5px;font-size:.76rem}
+  .exchange-time {gap:6px}
+  #exchange-clock {order:-1;flex-basis:100%;text-align:center}
+  #exchange-summary {gap:6px;font-size:.8rem}
+  #exchange-summary strong {font-size:.95rem}
+  #exchange-summary small {font-size:.73rem}
+  .ledger {font-size:.83rem}
+  .ledger :is(th,td) {padding:9px 3px}
+}
 </style>
 </head>
 <body>
-<header><nav aria-label="Contents"><a class="brand" href="#top">Night Sky Thermodynamics</a><a href="#dew">Dew</a><a href="#sky">The sky</a><a href="#walls">Shielding</a><a href="#dawn">Dawn</a><a href="#applications">Applications</a><a href="#test">Field tests</a></nav></header>
+<header><nav aria-label="Contents"><a class="brand" href="#top">Night Sky Thermodynamics</a><a href="#dew">Dew</a><a href="#sky">Radiation</a><a href="#walls">Shielding</a><a href="#dawn">Dawn</a><a href="#applications">Applications</a><a href="#test">Field tests</a></nav></header>
 <main id="top">
 <div class="hero">
   <div class="hero-copy">
@@ -202,7 +243,7 @@ section {padding:50px 0}
   <div class="reading">
     <p>Now wait for the first sunlight. About twenty minutes later, a contact thermometer tells you the wet window is <em>warmer</em> than the dry one. How could that happen?</p>
     <p>The two observations ask different questions. Overnight, what took enough energy out of one window for water to condense? In the morning, how long does it take to put enough energy back to evaporate that water?</p>
-    <p>We’ll reconstruct one possible night, holding the air temperature and humidity fixed so we can isolate the effect of the house. All driveway numbers below come from that model. First, take a seat inside the car.</p>
+    <p>We’ll reconstruct one possible night, holding the air temperature and humidity fixed so we can isolate the effect of the house. All driveway numbers below come from that model. Take a seat inside the car or <a href="#exchange">jump to the animated heat flows</a>.</p>
   </div>
 </div>
 <section id="dew">
@@ -251,9 +292,55 @@ section {padding:50px 0}
 <p>For the radiation calculation, picture an ideal absorber called a <strong>blackbody</strong>. At a given temperature it sets the reference for thermal emission. Its total power emitted per unit surface area is σ<var>T</var>⁴, where σ ≈ 5.67 × 10⁻⁸ W m⁻² K⁻⁴ and <var>T</var> is absolute temperature. At 7°C, or 280.15 K, that gives 349 W/m².</p>
 <p>Real glass emits a fraction of that amount. In our simplified model the fraction, its <strong>emissivity</strong>, is 0.90 across the thermal infrared. Both windows therefore start by emitting about 314 W/m² through their outer faces. The difference is in what they absorb.</p>
 </div>
+<figure class="science-figure lab" id="exchange">
+<h3>Watch heat cross both windows</h3>
+<p>Follow the orange arrows away from the glass. At parking, both windows emit the same power. The wall and ground replace nearly all of B’s loss. On A’s side, the sky and ground together return less. Switch on low cloud to see the difference shrink.</p>
+<div class="exchange-tools">
+  <div class="choices" id="exchange-weather" role="group" aria-label="Radiative sky conditions">
+    <button class="choice" data-value="clear" aria-pressed="true">Clear night</button>
+    <button class="choice" data-value="cloud" aria-pressed="false">Low cloud</button>
+  </div>
+  <div class="choices" id="exchange-view" role="group" aria-label="Driveway rendering">
+    <button class="choice" data-value="scene" aria-pressed="true">Normal view</button>
+    <button class="choice" data-value="thermal" aria-pressed="false">Thermal view</button>
+  </div>
+</div>
+<canvas id="exchange-canvas" role="img" aria-label="Infrared flows between the two car windows, sky, house and ground"></canvas>
+<div id="thermal-key" hidden>
+  <div class="thermometer" aria-hidden="true"></div>
+  <div class="thermal-ticks"><span>−15°C</span><span>0°C</span><span>4°C</span><span>7°C</span><span>13°C</span></div>
+  <p class="note" id="thermal-caption"></p>
+</div>
+<div class="exchange-legend">
+  <span style="--ray:#ff965c">Glass emission</span><span style="--ray:#71d9ff">From sky</span>
+  <span style="--ray:#ffdd82">From wall &amp; ground</span><span style="--ray:#82edb4">Air &amp; cabin</span>
+  <span style="--ray:#fff7d6">Sunlight</span><span style="--ray:#d5a4ff">Phase change</span>
+</div>
+<div id="exchange-summary" class="window-pair"></div>
+<div class="exchange-time"><button class="action" id="exchange-play">Play timeline</button><output id="exchange-clock" for="exchange-minute" aria-live="off"></output>
+<button class="choice" id="motion-switch">Pause arrows</button></div>
+<input type="range" min="-480" max="150" value="-480" step="1" id="exchange-minute" aria-label="Time in the heat exchange diagram">
+<div id="exchange-stages" class="choices" role="group" aria-label="Jump to a stage of the night">
+  <button class="choice" data-minute="-480">Parking</button>
+  <button class="choice" data-minute="-475">Cooling</button>
+  <button class="choice" data-minute="-60">Before dawn</button>
+  <button class="choice" data-minute="21">Sun on A</button>
+  <button class="choice" data-minute="120">Late morning</button>
+</div>
+<p id="exchange-why"></p>
+<table class="ledger">
+<thead><tr><th>B · House</th><th>Heat flow in W/m²</th><th>A · Field</th></tr></thead>
+<tbody id="exchange-rows"></tbody>
+</table>
+<figcaption>Read down each column. Positive values add energy to the glass. Negative values remove it. The infrared subtotal combines the first three rows. Adding the remaining flows gives the rate of energy storage. Rounded values can differ by 0.1 W/m².</figcaption>
+<details><summary>How to read the arrows and the cloud experiment</summary>
+<p>Each arrow combines many paths into a single flow. More moving dots per second mean more power per square metre. Arrowheads stay visible even for small flows. The green arrows combine heat exchange with outdoor air and the cabin. Violet marks heat released at the glass as dew forms, or consumed there as it evaporates.</p>
+<p>The house and car are spaced for legibility. The model uses the 0.8 m parking gap throughout. Changing the cloud setting recomputes the whole night, increasing effective sky emissivity from 0.72 to 0.98. We keep the same morning sunlight in both runs to isolate the infrared effect. Real clouds also change the sunlight reaching the car.</p>
+</details>
+</figure>
 <figure class="science-figure lab" id="heat-budget">
-<h3>Two windows, the same outgoing power</h3>
-<p>Compare one square metre of each window. The long bars show the two large infrared flows. Their difference is the heat the glass loses by radiation. Cool both windows to the dew point to see how the warmer air responds.</p>
+<h3>What if both windows reached the dew point together?</h3>
+<p>Try a separate thought experiment under clear skies. Compare one square metre of each window at the same temperature, then imagine cooling both to 5°C. The bars show how much power is still available to push each window below the dew point.</p>
 <div class="choices" id="budget-choice" role="group" aria-label="Temperature for heat balance">
 <button class="choice" data-value="start" aria-pressed="true">Just parked · 7°C</button>
 <button class="choice" data-value="dew" aria-pressed="false">At the dew point · 5°C</button></div>
@@ -467,7 +554,42 @@ function scenarioResult(o){let dp=dewpoint(c(TA),o.rh),t=[o.fa,o.fb].map(f=>c(bi
 const dw=choiceGroup('dew-scenario','base',v=>{$('scenario-desc').textContent=scenarios[v].label;invalidate('dew',dpred)}),dpred=choiceGroup('dew-pred',null,()=>{$('dew-run').disabled=false;$('dew-result').hidden=true});
 $('scenario-desc').textContent=scenarios.base.label;
 $('dew-run').addEventListener('click',()=>{let o=scenarios[dw.get()],v=scenarioResult(o),r=$('dew-result');r.innerHTML=feedback(v.out===dpred.get(),'Your predicted threshold crossing agrees with the model.','The dry equilibrium must be compared with the dew point, rather than air temperature alone.')+'<div class="metrics">'+metric('Dew point',fmt(v.dp)+'°C')+metric('Pane A',fmt(v.t[0])+'°C',v.wet[0]?'wet':'dry','Sky view '+fmt(o.fa*100,1)+'% · '+(v.wet[0]?'Dew onset':'Dry'))+metric('Pane B',fmt(v.t[1])+'°C',v.wet[1]?'wet':'dry','Sky view '+fmt(o.fb*100,1)+'% · '+(v.wet[1]?'Dew onset':'Dry'))+'</div><p>'+o.reason+'</p><h3>Compare all six nights</h3><div class="table-wrap"><table><thead><tr><th>Case</th><th>Pane A</th><th>Pane B</th><th>Dew onset</th></tr></thead><tbody>'+Object.entries(scenarios).map(([key,x])=>{let z=scenarioResult(x);return '<tr><td>'+({base:'Baseline',cloud:'Low cloud',wind:'Wind',humid:'High RH',distance:'Wall far',swap:'Swap panes'}[key])+(key===dw.get()?' (selected)':'')+'</td><td>'+fmt(z.t[0])+'°C</td><td>'+fmt(z.t[1])+'°C</td><td>'+({A:'A only',B:'B only',both:'Both',none:'Neither'}[z.out])+'</td></tr>'}).join('')+'</tbody></table></div><p class="note">These are dry-equilibrium temperatures. Once condensation starts, latent heat release raises the temperature above the dry prediction.</p>';r.hidden=false});
-function simulate(mode){const dt=10,C=7500,L=2.5e6,rhoAir=1.25,cp=1005,rv=461.5,rh=.87,pa=rh*satPressure(TA),panes=[{t:TA,m:0,f:.5},{t:TA,m:0,f:F(.8,2)}],out=[];for(let sec=-8*3600;sec<=9000;sec+=dt){if(sec%60===0)out.push({min:sec/60,t:panes.map(p=>c(p.t)),m:panes.map(p=>1000*p.m)});panes.forEach((p,i)=>{let ext=sec>=0&&mode==='breeze'?20:6,qSun=sec>=0&&((mode==='sun'&&i===0)||(mode==='reverse'&&i===1)||(mode==='breeze'&&i===0))?110*Math.min(1,sec/1800):0;let mdot=ext/(rhoAir*cp)*(pa-satPressure(p.t))/(rv*p.t);mdot=Math.max(mdot,-p.m/dt);p.t+=dt/C*((ext+2)*(TA-p.t)-rad(p.t,p.f,.72)+qSun+L*mdot);p.m=Math.max(0,p.m+dt*mdot)})}return out}
+// Fluxes in W/m². Positive net means the glass is gaining energy.
+function paneFlux(pane, airCoefficient, solar, skyEmissivity, dt) {
+  const vaporPressure = scenarios.base.rh * satPressure(TA);
+  const transfer = airCoefficient / (1.25 * 1005);
+  const vaporFlux = transfer * (vaporPressure - satPressure(pane.t)) / (461.5 * pane.t);
+  const waterRate = Math.max(vaporFlux, -pane.m / dt);
+  const latent = 2.5e6 * waterRate;
+  const air = (airCoefficient + 2) * (TA - pane.t);
+  const emitted = .9 * SIGMA * pane.t ** 4;
+  const surroundings = .9 * SIGMA * TA ** 4 * (1 - pane.f);
+  const sky = .9 * SIGMA * TA ** 4 * pane.f * skyEmissivity;
+  const radiation = sky + surroundings - emitted;
+  const net = radiation + air + solar + latent;
+  return { emitted, sky, surroundings, air, solar, latent, waterRate, radiation, net };
+}
+
+function simulate(mode, skyEmissivity = scenarios.base.es) {
+  const dt = 10, capacity = 7500;
+  const panes = [scenarios.base.fa, scenarios.base.fb].map(f => ({ t: TA, m: 0, f }));
+  const out = [];
+  const sunlit = {sun: 0, reverse: 1, breeze: 0}[mode];
+  for (let sec = -8 * 3600; sec <= 9000; sec += dt) {
+    const exterior = sec >= 0 && mode === 'breeze' ? 20 : 6;
+    const sunlight = 110 * Math.max(0, Math.min(1, sec / 1800));
+    const flux = panes.map((pane, index) =>
+      paneFlux(pane, exterior, index === sunlit ? sunlight : 0, skyEmissivity, dt));
+    if (sec % 60 === 0) {
+      out.push({min: sec / 60, t: panes.map(p => c(p.t)), m: panes.map(p => 1000 * p.m), flux});
+    }
+    panes.forEach((pane, index) => {
+      pane.t += dt * flux[index].net / capacity;
+      pane.m = Math.max(0, pane.m + dt * flux[index].waterRate);
+    });
+  }
+  return out;
+}
 const tw=choiceGroup('time-scenario','sun',()=>invalidate('time',tp)),tp=choiceGroup('time-pred',null,()=>{$('time-run').disabled=false;$('time-result').hidden=true});
 $('time-run').addEventListener('click',()=>{const data=simulate(tw.get()),dawn=data.find(p=>p.min===0),after=data.filter(p=>p.min>=0),cross=after.find(p=>p.t[0]>p.t[1]+.05&&p.m[0]>.1&&p.m[1]<=.1),dry=after.find(p=>p.m[0]<=.1),dp=dewpoint(c(TA),.87),above=after.find(p=>p.t[0]>dp),r=$('time-result');let ts=[{color:'#75d5f0',data:data.map(p=>[p.min,p.t[0]])},{color:'#ffbc70',data:data.map(p=>[p.min,p.t[1]])}],ms=[{color:'#75d5f0',data:data.map(p=>[p.min,p.m[0]])},{color:'#ffbc70',data:data.map(p=>[p.min,p.m[1]])}];let maxT=Math.max(10,Math.ceil(Math.max(...data.flatMap(p=>p.t))/5)*5),minT=Math.floor(Math.min(...data.flatMap(p=>p.t))/2)*2,maxM=Math.max(10,Math.ceil(Math.max(...data.flatMap(p=>p.m))/10)*10);let ticks=[-480,-360,-240,-120,0,60,150],ty=Array.from({length:Math.floor((maxT-minT)/2)+1},(_,i)=>minT+2*i),my=[0,maxM/4,maxM/2,3*maxM/4,maxM];r.innerHTML=feedback(tp.get()===(cross?'yes':'no'),'Your prediction matches the simulated trajectory.','Temperature and accumulated water must both be tracked to answer this question.')+'<div class="metrics">'+metric('Dew on A at dawn',fmt(dawn.m[0])+' g/m²')+metric('A above dew point',above?above.min+' min':'Not reached')+metric('A effectively dry',dry?dry.min+' min':'Not within run')+metric('Warmer & wet A',cross?cross.min+' min':'Not observed',cross?'wet':'')+'</div><h3>Window temperatures through sunrise</h3>'+chart('Simulated pane temperatures over the night and morning',ts,{xmin:-480,xmax:150,ymin:minT,ymax:maxT,xlabel:'Minutes relative to sunrise',ylabel:'Temperature (°C)',xticks:ticks,yticks:ty,lines:[{x:0,color:'#d7e3ea',label:'Sunrise'},{y:dp,color:'#8cdeab',label:'Dew point'}]})+'<h3>Accumulated liquid water</h3>'+chart('Simulated liquid water per square metre over time',ms,{xmin:-480,xmax:150,ymin:0,ymax:maxM,xlabel:'Minutes relative to sunrise',ylabel:'Water mass (g/m²)',xticks:ticks,yticks:my,lines:[{x:0,color:'#d7e3ea',label:'Sunrise'}]})+legend([['A · exposed','#75d5f0'],['B · sheltered','#ffbc70']])+'<p>'+(cross?'At minute '+cross.min+', A is '+fmt(cross.t[0])+'°C versus B at '+fmt(cross.t[1])+'°C, but still holds '+fmt(cross.m[0])+' g/m² of liquid. It is warmer and still has liquid on it.':'In this intervention the required simultaneous temperature and water-inventory conditions are not met. Try directing sunlight onto A to test whether thermal history creates the paradox.')+'</p><p class="note">“Dry” is a numerical threshold of 0.1 g/m²; the temperature contrast criterion is 0.05°C. All temperatures and water masses in this plot come from the model.</p>';r.hidden=false});
 const helpful={dawn:'Separates overnight cooling from solar evaporation.',wipe:'Identifies which air mass sets the relevant dew point.',swap:'Changes the environment while retaining the physical glass.',measure:'Directly tests the surface-temperature threshold.',cloud:'Tests whether downwelling longwave radiation matters.'},weak={sun:'Cannot isolate nighttime cooling from daytime heating.',air:'Does not measure the surface temperature or relevant dew point.'};
@@ -583,6 +705,312 @@ function setupVisualizations() {
     setText('pressure-result', 'At ' + fmt(c(temperature),2) + '°C, saturation requires ' +
       Math.round(pressure) + ' Pa. ' + explanation[pressures.get()]);
   }
+
+  function setupExchange() {
+    const canvas = $('exchange-canvas');
+    const minute = $('exchange-minute');
+    const play = $('exchange-play');
+    const motion = $('motion-switch');
+    const stages = [...$('exchange-stages').querySelectorAll('button')];
+    const cloudyNight = simulate('sun', scenarios.cloud.es);
+    const weather = choiceGroup('exchange-weather', 'clear', update);
+    const view = choiceGroup('exchange-view', 'scene', update);
+    const palette = ['#251571','#2768b8','#0fb6cb','#ff9648','#fff49e'];
+    const stops = [-15,0,4,7,13];
+    const ledger = [
+      ['emitted','Glass emission'], ['sky','From sky'], ['surroundings','From wall and ground'],
+      ['radiation','Net infrared'], ['air','Air and cabin'], ['solar','Sunlight'],
+      ['latent','Phase change'], ['net','Net heat into glass']
+    ];
+    $('exchange-rows').innerHTML = ledger.map(([, label]) =>
+      '<tr><td></td><td>' + label + '</td><td></td></tr>').join('');
+    const rows = [...$('exchange-rows').rows];
+    let sample = baseNight[0];
+    let skyTemperature = 0;
+    let moving = !reducedMotion.matches;
+    let playing = false;
+    let visible = false;
+    let frame = 0;
+    let elapsed = 0;
+    let lastFrame = 0;
+    let position = -480;
+
+    function thermalColor(temperature) {
+      const value = Math.max(-15, Math.min(13, temperature));
+      const next = stops.findIndex((stop, index) => index > 0 && stop >= value);
+      const mix = (value - stops[next-1]) / (stops[next] - stops[next-1]);
+      const rgb = [1,3,5].map(offset => {
+        const from = parseInt(palette[next-1].slice(offset, offset+2),16);
+        const to = parseInt(palette[next].slice(offset, offset+2),16);
+        return Math.round(from + mix * (to - from));
+      });
+      return 'rgb(' + rgb.join(',') + ')';
+    }
+
+    function drawScene() {
+      const {ctx,width,height} = canvasFrame(canvas);
+      if (!width || !height) return;
+      const scale = width / 900;
+      const tall = height / scale;
+      const ground = tall - 44;
+      const windowY = ground - 106;
+      const thermal = view.get() === 'thermal';
+      const cloudy = weather.get() === 'cloud';
+      const day = Math.min(1, Math.max(0,sample.min / 30));
+      ctx.save();
+      ctx.scale(scale,scale);
+      const sky = ctx.createLinearGradient(0,0,0,ground);
+      sky.addColorStop(0,'#050f27');
+      sky.addColorStop(.64,'#19476b');
+      sky.addColorStop(1,'#b97466');
+      ctx.fillStyle = thermal ? thermalColor(skyTemperature) : sky;
+      ctx.fillRect(0,0,900,tall);
+      if (!thermal) {
+        ctx.fillStyle = '#c6e6ff';
+        for(let i=1; i<150; i++) {
+          ctx.fillRect((i*171.63)%900,(i*i*17.34)%(ground*.72),1.5,1.5);
+        }
+        ctx.fillStyle = 'rgba(109,178,204,' + (.64*day) + ')';
+        ctx.fillRect(0,0,900,ground);
+        if (cloudy) {
+          ctx.fillStyle = '#73869b';
+          for(let x = 0; x < 1000; x+=60) {
+            ctx.beginPath();
+            ctx.ellipse(x,0,115,72+15*Math.sin(x),0,0,Math.PI*2);
+            ctx.fill();
+          }
+        }
+        if (day) {
+          ctx.fillStyle = '#fff2c9';
+          ctx.beginPath();
+          ctx.arc(856,55,19 * day,0,Math.PI*2);
+          ctx.fill();
+        }
+        ctx.fillStyle = '#142c41';
+        ctx.beginPath();
+        ctx.moveTo(0,ground);
+        for(let x=0;x<=900;x+=5) {
+          ctx.lineTo(x,ground-24-13*Math.cos(x*.036)-4*Math.cos(x*.081));
+        }
+        ctx.lineTo(900,ground);
+        ctx.fill();
+      }
+      ctx.fillStyle = thermal ? thermalColor(7) : '#122334';
+      ctx.fillRect(0,ground,900,44);
+      ctx.save();
+      ctx.translate(194,ground);
+      ctx.scale(68,-68);
+      drawHouse(ctx);
+      if (thermal) {
+        ctx.fillStyle = thermalColor(7);
+        ctx.fillRect(-3.1,0,3.1,3.15);
+        ctx.strokeStyle = '#552947';
+        ctx.lineWidth = .045;
+        ctx.strokeRect(-1.55,.93,1.13,1.24);
+        ctx.strokeRect(-2.72,.22,.82,1.95);
+      }
+      ctx.restore();
+      ctx.save();
+      ctx.translate(365,ground);
+      ctx.scale(92,-92);
+      drawCar(ctx);
+      ctx.restore();
+      const labelSize = width < 520 ? 30 : 19;
+      function label(value,x,y,color) {
+        ctx.font = '600 ' + labelSize + 'px system-ui';
+        const w = ctx.measureText(value).width + 24;
+        ctx.fillStyle = '#061226ed';
+        ctx.beginPath();
+        ctx.roundRect(x-w/2,y-labelSize-3,w,labelSize+14,8);
+        ctx.fill();
+        textAt(ctx,value,x,y,color,'center');
+      }
+      label(thermal ? 'Sky ' + fmt(skyTemperature) + '°C' : cloudy ? 'Low cloud' : 'Clear sky',450,38,ink);
+      label(thermal ? 'Wall 7°C' : 'House',99,ground-28,ink);
+      label(thermal ? 'Ground 7°C' : 'Field',756,ground+30,ink);
+      for(const [i,x] of [[1,365],[0,535]]) {
+        const color = thermal ? thermalColor(sample.t[i]) : i ? warm : ice;
+        ctx.fillStyle = color;
+        ctx.fillRect(x-7,windowY-23,14,46);
+        ctx.strokeStyle = '#f6ffff';
+        ctx.lineWidth = 1.4;
+        ctx.strokeRect(x-7,windowY-23,14,46);
+        label(i ? 'B' : 'A',x,windowY-69,color);
+      }
+
+      // Each moving packet represents the same flux increment on every path.
+      function arrow(startX,startY,endX,endY,power,color) {
+        if (Math.abs(power)<.05) return;
+        if (power < 0) {
+          [startX,endX]=[endX,startX];
+          [startY,endY]=[endY,startY];
+        }
+        const length = Math.hypot(endX-startX,endY-startY);
+        ctx.save();
+        ctx.translate(startX,startY);
+        ctx.rotate(Math.atan2(endY-startY,endX-startX));
+        const thickness = 2 + Math.abs(power) / 65;
+        const tip = width < 500 ? 17 : 13;
+        drawLine(ctx, [[0,0],[length-tip,0]], '#071628af', thickness+5);
+        drawLine(ctx, [[0,0],[length-tip,0]], color, thickness);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(length,0);
+        ctx.lineTo(length-tip,-tip*.58);
+        ctx.lineTo(length-tip,tip*.58);
+        ctx.closePath();
+        ctx.fill();
+        const spacing = 11000 / Math.abs(power);
+        const offset = (elapsed*155) % spacing;
+        for(let px=offset;px<length-tip-5;px+=spacing) {
+          ctx.beginPath();
+          ctx.arc(px,0,width < 500 ? 7 : 5,0,Math.PI*2);
+          ctx.fill();
+          ctx.strokeStyle = '#071427';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+      const [field,house] = sample.flux;
+      arrow(348,windowY-10,201,windowY-55,house.emitted,'#ff965c');
+      arrow(201,windowY+11,348,windowY+8,house.surroundings,'#ffdd82');
+      arrow(252,50,350,windowY-24,house.sky,'#71d9ff');
+      arrow(260,ground-14,350,windowY+25,house.air,'#82edb4');
+      arrow(552,windowY,848,windowY,field.emitted,'#ff965c');
+      arrow(660,48,550,windowY-24,field.sky,'#71d9ff');
+      arrow(828,ground-4,557,windowY+13,field.surroundings,'#ffdd82');
+      arrow(658,ground-3,551,windowY+24,field.air,'#82edb4');
+      arrow(838,66,563,windowY-15,field.solar,'#fff7d6');
+      arrow(590,ground-6,542,windowY+33,field.latent,'#d5a4ff');
+      ctx.restore();
+    }
+
+    function update() {
+      const cloud = weather.get() === 'cloud';
+      const thermal = view.get() === 'thermal';
+      const min = Number(minute.value);
+      sample = (cloud ? cloudyNight : baseNight)[min+480];
+      skyTemperature = c(TA * (cloud ? scenarios.cloud.es : scenarios.base.es) ** .25);
+      $('thermal-key').hidden = !thermal;
+      setText('thermal-caption','Illustrative temperature scale with extra detail near the dew point. The colored window edges show glass temperatures. The sky color represents its equivalent infrared temperature. The car body and roof are landmarks only.');
+      const clock = min === 0 ? 'Sunrise' : Math.abs(min) + ' min ' + (min < 0 ? 'before' : 'after') + ' sunrise';
+      setText('exchange-clock',clock);
+      minute.setAttribute('aria-valuetext',clock);
+      stages.forEach(b => b.setAttribute('aria-pressed',String(Number(b.dataset.minute)===min)));
+      $('exchange-summary').innerHTML = [1,0].map(i => {
+        const net = sample.flux[i].net;
+        const state = Math.abs(net)<.05 ? 'In balance' : fmt(Math.abs(net)) + ' W/m² ' + (net>0 ? 'gain' : 'loss');
+        return '<div>' + (i ? 'B · House' : 'A · Field') + ' · ' + fmt(sample.t[i],2) + '°C' +
+          '<strong>' + state + '</strong><small>' + fmt(sample.m[i]) + ' g/m² of water</small></div>';
+      }).join('');
+      ledger.forEach(([key],index) => {
+        for (const i of [0,1]) {
+          const value = sample.flux[i][key] * (key === 'emitted' ? -1 : 1);
+          const cell = rows[index].cells[i===1 ? 0 : 2];
+          cell.textContent = Math.abs(value)<.05 ? '0.0' : signed(value);
+          cell.dataset.sign = Math.abs(value)<.05 ? 'zero' : value>0 ? 'gain' : 'loss';
+        }
+      });
+      let story;
+      if (cloud) {
+        story = min<=0
+          ? 'Low cloud sends more infrared back to A. Neither window reaches the dew point. Switch back to clear sky at the same time to compare.'
+          : 'The cloudy night left both windows dry. With the same sunlight in this comparison, A can warm without spending energy on evaporation.';
+      } else if (min===-480) {
+        story = 'Both windows emit equally. The wall and ground supply most of B’s incoming radiation. A starts losing heat about fourteen times faster.';
+      } else if (sample.t[0] < c(threshold) && min >= 0) {
+        story = 'Sunlight is beginning to warm A. The glass is still below the dew point, so water continues to condense even after sunrise.';
+      } else if (sample.t[0] < c(threshold)) {
+        story = 'On A, condensation releases heat as water accumulates. Warm air also supplies heat. Together they offset much of the continuing infrared loss.';
+      } else if (sample.m[0]>.1) {
+        story = 'Sunlight warms A. Water evaporating from its surface draws energy from the glass. The violet arrow has reversed direction.';
+      } else if (min>0) {
+        story = 'The water has evaporated. Sunlight now warms the glass until radiation and heat transfer to the cooler air balance the solar input.';
+      } else {
+        story = 'The glass is cooling. Air at 7°C now transfers heat into both windows. A still loses more energy than it gains.';
+      }
+      setText('exchange-why',story);
+      canvas.setAttribute('aria-label',clock + '. ' + story);
+      drawScene();
+    }
+    function schedule() {
+      if (!frame && visible && !document.hidden && (moving || playing)) {
+        frame = requestAnimationFrame(advance);
+      }
+    }
+
+    function advance(now) {
+      frame = 0;
+      if (!visible || document.hidden) return;
+      const seconds = lastFrame ? Math.min(.1, (now - lastFrame) / 1000) : 0;
+      lastFrame = now;
+      if (moving) elapsed += seconds;
+      if (playing) {
+        // Slow down at the initial cooling transient and again around sunrise.
+        const speed = position < -460 ? 4 : position < -10 ? 80 : 12;
+        position = Math.min(150, position + speed * seconds);
+        if (position === 150) {
+          playing = false;
+          play.textContent = 'Replay timeline';
+        }
+      }
+      if (Number(minute.value) !== Math.floor(position)) {
+        minute.value = Math.floor(position);
+        update();
+      } else if (moving) {
+        drawScene();
+      }
+      schedule();
+    }
+    function seek(value) {
+      playing = false;
+      position = value;
+      minute.value = value;
+      play.textContent = reducedMotion.matches ? 'Next stage' : 'Play timeline';
+      update();
+    }
+    function setMotion() {
+      moving = !reducedMotion.matches;
+      motion.hidden = reducedMotion.matches;
+      motion.textContent = 'Pause arrows';
+      seek(Number(minute.value));
+      schedule();
+    }
+    play.addEventListener('click', () => {
+      if (reducedMotion.matches) {
+        const next = stages.find(b => Number(b.dataset.minute) > position);
+        seek(next ? Number(next.dataset.minute) : -480);
+        return;
+      }
+      if (position >= 150) seek(-480);
+      playing = !playing;
+      play.textContent = playing ? 'Pause timeline' : 'Play timeline';
+      schedule();
+    });
+    motion.addEventListener('click', () => {
+      moving = !moving;
+      motion.textContent = moving ? 'Pause arrows' : 'Animate arrows';
+      schedule();
+    });
+    minute.addEventListener('input', () => seek(Number(minute.value)));
+    stages.forEach(b => b.addEventListener('click', () => seek(Number(b.dataset.minute))));
+    reducedMotion.addEventListener('change',setMotion);
+    document.addEventListener('visibilitychange', () => {
+      lastFrame = 0;
+      schedule();
+    });
+    const visibility = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      lastFrame = 0;
+      schedule();
+    });
+    // On a phone the controls and live energy table can fill the viewport by themselves.
+    visibility.observe($('exchange'));
+    new ResizeObserver(drawScene).observe(canvas);
+    setMotion();
+  }
+  setupExchange();
 
   const budget = choiceGroup('budget-choice', 'start', updateBudget);
   function updateBudget() {
@@ -700,9 +1128,87 @@ function setupVisualizations() {
 
   const distanceInput = $('wall-distance');
   const wall = $('wall-canvas');
+  function drawingTools(ctx) {
+    function shape(path, fill, stroke, weight = .025) {
+      const outline = new Path2D(path);
+      if (fill) {
+        ctx.fillStyle = fill;
+        ctx.fill(outline);
+      }
+      if (stroke) {
+        ctx.lineWidth = weight;
+        ctx.strokeStyle = stroke;
+        ctx.stroke(outline);
+      }
+    }
+    function box(x,y,w,h,color) {
+      ctx.fillStyle = color;
+      ctx.fillRect(x,y,w,h);
+    }
+    function disk(x,y,r,color) {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(x,y,r,0,2*Math.PI);
+      ctx.fill();
+    }
+
+    return {shape,box,disk};
+  }
+
+  function drawHouse(ctx) {
+    const {shape,box,disk} = drawingTools(ctx);
+    // The gable is illustrative. The calculation uses the near wall edge at the eave.
+    box(-2.85,2.9,.42,1.15,'#895948');
+    box(-2.9,4.05,.52,.09,'#b58970');
+    shape('M-3.1 0H0V3.15L-1.55 4.2L-3.1 3.15Z','#244555','#68888c');
+    for (let i=1;i<20;i++) box(-3.1,i*.154,3.1,.025,'#152d40');
+    shape('M-3.32 3.07L-1.55 4.38L0 3.15H-.16L-1.55 4.12L-3.16 3Z','#142239','#dac199',.045);
+    box(-3.12,.04,3.14,.23,'#9a7665');
+    box(-.05,.22,.05,2.93,'#f5c083');
+    box(-2.72,.22,.82,1.95,'#d8a36e');
+    box(-2.65,.22,.68,1.86,'#623f38');
+    box(-2.54,1.32,.46,.56,'#ffdb89');
+    disk(-2.09,1,.046,'#ffdb89');
+    box(-1.55,.93,1.13,1.24,'#d9b486');
+    box(-1.49,.99,1.01,1.12,'#ffc776');
+    box(-1.02,.99,.055,1.12,'#6c4534');
+    box(-1.49,1.57,1.01,.055,'#6c4534');
+    box(-1.64,.89,1.3,.09,'#ffdbac');
+    disk(-1.55,3.32,.265,'#e1bc88');
+    disk(-1.55,3.32,.21,'#ffdc90');
+    box(-1.57,3.1,.04,.44,'#6b493a');
+    box(-1.77,3.3,.44,.04,'#6b493a');
+    for(let i=0;i<9;i++) disk(-1.6+i*.16,.25,.16+.12*Math.abs(Math.cos(i)), i%2?'#163a38':'#1d5150');
+  }
+
+  function drawCar(ctx) {
+    const {shape,box,disk} = drawingTools(ctx);
+    // Front of the station wagon. The highlighted side windows face opposite ways.
+    for(const x of [.025,1.52]) box(x,0,.33,.56,'#030a13');
+    shape('M-.08 .23V.71Q-.08 .83 .02 .88L.07 1.34Q.08 1.49 .27 1.5H1.59Q1.76 1.49 1.77 1.34L1.83 .88Q1.93 .83 1.93 .71V.23Z','#77acbe','#dbf6ff');
+    shape('M.09 .88L.15 1.31Q.16 1.4 .3 1.4H1.55Q1.69 1.4 1.7 1.31L1.76 .88Z','#152e47','#d7e2e8');
+    shape('M.28 1.35H.67L.27 .93H.16Z M.83 1.35H.98L.58 .93H.43Z','#37566a');
+    box(.88,1.28,.16,.06,'#071523');
+    box(-.065,.38,1.98,.32,'#172739');
+    for(let i=0;i<4;i++) box(.34,.41+.074*i,1.17,.018,'#91b2c5');
+    for(const x of [.06,.245,1.61,1.79]) {
+      disk(x,.56,.1,'#c3dce2');
+      disk(x,.56,.065,'#618291');
+    }
+    box(-.09,.25,2.03,.087,'#e3edef');
+    box(.72,.22,.41,.14,'#c9d7d8');
+    box(.2,1.52,1.46,.044,'#c2d9e1');
+    for(const x of [.27,1.54]) box(x,1.48,.045,.14,'#d1e0e2');
+    for(const [x,color] of [[0,warm],[1.85,ice]]) {
+      box(x-.035,.9,.07,.5,color);
+      disk(x,1.15,.074,color);
+    }
+  }
+
   function drawWall() {
     const distance = Number(distanceInput.value);
     const {ctx, width, height} = canvasFrame(wall);
+    const {shape} = drawingTools(ctx);
     const horizon = height - 45;
     const scale = Math.min((horizon - 15) / 4.55, (width - 18) / (distance + 6.9));
     const edge = (width - (distance + 6.9) * scale) / 2 + 3.4 * scale;
@@ -733,52 +1239,7 @@ function setupVisualizations() {
     ctx.save();
     ctx.translate(edge,horizon);
     ctx.scale(scale,-scale);
-    function shape(path, fill, stroke, weight = .025) {
-      const outline = new Path2D(path);
-      if (fill) {
-        ctx.fillStyle = fill;
-        ctx.fill(outline);
-      }
-      if (stroke) {
-        ctx.lineWidth = weight;
-        ctx.strokeStyle = stroke;
-        ctx.stroke(outline);
-      }
-    }
-    function box(x,y,w,h,color) {
-      ctx.fillStyle = color;
-      ctx.fillRect(x,y,w,h);
-    }
-    function disk(x,y,r,color) {
-      ctx.fillStyle = color;
-      ctx.beginPath();
-      ctx.arc(x,y,r,0,2*Math.PI);
-      ctx.fill();
-    }
-
-    // The gable is illustrative. The calculation uses the near wall edge at the eave.
-    box(-2.85,2.9,.42,1.15,'#895948');
-    box(-2.9,4.05,.52,.09,'#b58970');
-    shape('M-3.1 0H0V3.15L-1.55 4.2L-3.1 3.15Z','#244555','#68888c');
-    for (let i=1;i<20;i++) box(-3.1,i*.154,3.1,.025,'#152d40');
-    shape('M-3.32 3.07L-1.55 4.38L0 3.15H-.16L-1.55 4.12L-3.16 3Z','#142239','#dac199',.045);
-    box(-3.12,.04,3.14,.23,'#9a7665');
-    box(-.05,.22,.05,2.93,'#f5c083');
-    box(-2.72,.22,.82,1.95,'#d8a36e');
-    box(-2.65,.22,.68,1.86,'#623f38');
-    box(-2.54,1.32,.46,.56,'#ffdb89');
-    disk(-2.09,1,.046,'#ffdb89');
-    box(-1.55,.93,1.13,1.24,'#d9b486');
-    box(-1.49,.99,1.01,1.12,'#ffc776');
-    box(-1.02,.99,.055,1.12,'#6c4534');
-    box(-1.49,1.57,1.01,.055,'#6c4534');
-    box(-1.64,.89,1.3,.09,'#ffdbac');
-    disk(-1.55,3.32,.265,'#e1bc88');
-    disk(-1.55,3.32,.21,'#ffdc90');
-    box(-1.57,3.1,.04,.44,'#6b493a');
-    box(-1.77,3.3,.44,.04,'#6b493a');
-    for(let i=0;i<9;i++) disk(-1.6+i*.16,.25,.16+.12*Math.abs(Math.cos(i)), i%2?'#163a38':'#1d5150');
-
+    drawHouse(ctx);
     ctx.translate(distance,0);
     const top = (horizon - 8) / scale;
     const intercept = -distance * (top - 1.15) / 2;
@@ -787,26 +1248,7 @@ function setupVisualizations() {
     drawLine(ctx, [[0,1.15],[0,top]], '#a6e5fa', 1/scale);
     drawLine(ctx, [[0,1.15],[-distance,1.15]], '#ffd19c', 1/scale, [3/scale,4/scale]);
 
-    // Front of the station wagon. The highlighted side windows face opposite ways.
-    for(const x of [.025,1.52]) box(x,0,.33,.56,'#030a13');
-    shape('M-.08 .23V.71Q-.08 .83 .02 .88L.07 1.34Q.08 1.49 .27 1.5H1.59Q1.76 1.49 1.77 1.34L1.83 .88Q1.93 .83 1.93 .71V.23Z','#77acbe','#dbf6ff');
-    shape('M.09 .88L.15 1.31Q.16 1.4 .3 1.4H1.55Q1.69 1.4 1.7 1.31L1.76 .88Z','#152e47','#d7e2e8');
-    shape('M.28 1.35H.67L.27 .93H.16Z M.83 1.35H.98L.58 .93H.43Z','#37566a');
-    box(.88,1.28,.16,.06,'#071523');
-    box(-.065,.38,1.98,.32,'#172739');
-    for(let i=0;i<4;i++) box(.34,.41+.074*i,1.17,.018,'#91b2c5');
-    for(const x of [.06,.245,1.61,1.79]) {
-      disk(x,.56,.1,'#c3dce2');
-      disk(x,.56,.065,'#618291');
-    }
-    box(-.09,.25,2.03,.087,'#e3edef');
-    box(.72,.22,.41,.14,'#c9d7d8');
-    box(.2,1.52,1.46,.044,'#c2d9e1');
-    for(const x of [.27,1.54]) box(x,1.48,.045,.14,'#d1e0e2');
-    for(const [x,color] of [[0,warm],[1.85,ice]]) {
-      box(x-.035,.9,.07,.5,color);
-      disk(x,1.15,.074,color);
-    }
+    drawCar(ctx);
     ctx.restore();
 
     const paneY = horizon - 1.15*scale;

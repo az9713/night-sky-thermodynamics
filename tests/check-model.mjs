@@ -51,4 +51,21 @@ assert.equal(night.find(p => p.min >= 0 && p.t[0] > dew).min, 11);
 assert.equal(night.find(p => p.min >= 0 && p.t[0] > p.t[1] + .05 && p.m[0] > .1).min, 21);
 assert.equal(night.find(p => p.min >= 0 && p.m[0] <= .1).min, 114);
 assert.ok(run('wallBalance(4.1).margin < 0 && wallBalance(4.2).margin > 0'));
+const cloudy = run("simulate('sun', scenarios.cloud.es)");
+assert.ok(cloudy.every(sample => sample.m.every(m => m === 0)));
+assert.ok(cloudy[0].flux[0].sky > night[0].flux[0].sky);
+assert.ok(Math.abs(night[0].flux[0].net + 44.01) < .01);
+assert.ok(Math.abs(night[0].flux[1].net + 3.15) < .01);
+assert.ok(night[480].flux[0].latent > 0 && night[501].flux[0].latent < 0);
+const radiationLoss = run('rad');
+const views = run('[scenarios.base.fa, scenarios.base.fb]');
+for (const [trajectory, emissivity] of [[night, .72], [cloudy, .98]]) {
+  for (const sample of trajectory) {
+    sample.flux.forEach((flux, i) => {
+      const loss = radiationLoss(sample.t[i] + 273.15, views[i], emissivity);
+      assert.ok(Math.abs(flux.radiation + loss) < 1e-8);
+      assert.ok(Math.abs(flux.net - (flux.air + flux.solar + flux.latent - loss)) < 1e-8);
+    });
+  }
+}
 console.log('All interaction and model checks passed.');
