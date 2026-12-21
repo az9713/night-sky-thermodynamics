@@ -29,5 +29,26 @@ assert.ok(Math.abs(sheltered.equilibrium - run('scenarioResult(scenarios.base).t
 assert.ok(sheltered.margin < 0 && distant.margin > 0);
 assert.equal(run('daylightCooling(20).net'), -110);
 assert.ok(Math.abs(run('daylightCooling(100 * 60 / 850).net')) < 1e-12);
-assert.ok(!/(Cupertino|Simon|IMG_1245|IMG_1246|jpeg|jpg)/i.test(html));
+// Search the markup for private references, and verify encoded artwork as binary.
+const images = [];
+const markup = html.replace(/data:image\/webp;base64,([A-Za-z0-9+/=]+)/g, (_, data) => {
+  const bytes = Buffer.from(data, 'base64');
+  assert.equal(bytes.toString('ascii', 0, 4), 'RIFF');
+  assert.equal(bytes.toString('ascii', 8, 16), 'WEBPVP8 ');
+  assert.equal(bytes.readUInt32LE(16) + 20 + (bytes.readUInt32LE(16) % 2), bytes.length);
+  images.push(bytes);
+  return 'data:image/webp';
+});
+assert.ok(!/(Cupertino|Simon|IMG_1245|IMG_1246|jpeg|jpg)/i.test(markup));
+for (const name of ['driveway', 'windows']) {
+  const art = fs.readFileSync(new URL('../assets/' + name + '.webp', import.meta.url));
+  assert.ok(images.some(image => image.equals(art)), 'Missing artwork: ' + name);
+}
+const night = run("simulate('sun')");
+const dew = run('dewpoint(c(TA), scenarios.base.rh)');
+assert.equal(night.find(p => p.t[0] < dew).min, -471);
+assert.equal(night.find(p => p.min >= 0 && p.t[0] > dew).min, 11);
+assert.equal(night.find(p => p.min >= 0 && p.t[0] > p.t[1] + .05 && p.m[0] > .1).min, 21);
+assert.equal(night.find(p => p.min >= 0 && p.m[0] <= .1).min, 114);
+assert.ok(run('wallBalance(4.1).margin < 0 && wallBalance(4.2).margin > 0'));
 console.log('All interaction and model checks passed.');
